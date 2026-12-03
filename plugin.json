@@ -1,0 +1,9 @@
+{
+  "name": "baimo-workshop",
+  "author": "QifUI",
+  "homepage": "https://github.com/QifUI/baimo-workshop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/QifUI/baimo-workshop.git"
+  }
+}
