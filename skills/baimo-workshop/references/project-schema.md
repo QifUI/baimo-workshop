@@ -12,6 +12,8 @@
    - `top    = round((minY / height) * 100, 1)`
    - `bottom = round(((maxY + 1) / height) * 100, 1)`
 
+> **精度说明（云安全版）**：上述算法要求逐像素测量，但在对话环境中模型只能目测估算 `bounds`，无法真正逐像素计算；因此 1:1 反算结果的精度受限于目测误差。如需像素级实测边界，请使用本地完整版的 `measure_bounds.mjs`，或用图像工具按本算法实测后填入。
+
 ---
 
 ## 2. 1:1 CAD 图框物理跨度反算公式
@@ -36,7 +38,7 @@ frameHeightMm = Math.round(deviceSpanYMm / (spanPctY / 100))
 - **`front`（正视图）**：`axisX: 'Y'`, `axisY: 'Z'`, `deviceSpanXMm = widthMm`, `deviceSpanYMm = totalHeightMm`
 - **`top`（顶视图）**：`axisX: 'X'`, `axisY: 'Y'`, `deviceSpanXMm = lengthMm`, `deviceSpanYMm = widthMm`
 - **`iso`（45° 等轴测）**：`axisX: 'X'`, `axisY: 'Z'`, `deviceSpanXMm = lengthMm`, `deviceSpanYMm = totalHeightMm`
-- **`detail`（局部特写）**：`axisX: 'X'`, `axisY: 'Z'`，填写特写局部的合理物理跨度（如 `Math.round(lengthMm * 0.65)` 与 `Math.round(totalHeightMm * 0.65)`）
+- **`detail`（局部特写）**：`axisX: 'X'`, `axisY: 'Z'`，填写特写局部的合理物理跨度（如 `Math.round(lengthMm * 0.65)` 与 `Math.round(totalHeightMm * 0.65)`）——此为估算值，非实测标定；严格意义上的 1:1 仅适用于 `side` / `front` / `top` / `iso` 四张视图。
 
 ---
 

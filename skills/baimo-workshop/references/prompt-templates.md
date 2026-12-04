@@ -25,7 +25,7 @@
    - `Three-quarter front-right 45-degree isometric studio clay white model render of <PRODUCT_DESC> from reference photo, centered on pure solid #FFFFFF background, 4:3 framing. Matte ceramic white (#EEF0F4) main body, cool matte grey (#C2C8D2) secondary accents, dark graphite (#454C56) unlit lens/joints. Emphasize crisp bevel highlights, parting lines, and studio clay form. Completely remove warm lights, room background, props, color paint, and text.`
    - 参考输入：`[原产品图]`
 
-> **Stage 1 视觉门禁**：打开查看 `V-02` 与 `V-04`，核对大轮廓比例、按键/屏幕/支架位置关系与原图是否一致；若偏离则立即带纠正提示重绘。
+> **Stage 1 视觉门禁**：打开查看 `V-02` 与 `V-04`，核对大轮廓比例、按键/屏幕/支架位置关系与原图是否一致，并清点重复特征数量（如灯罩圆点、按键、接口）在两张锚点图中是否一致；若偏离则立即带纠正提示重绘。
 
 ### Stage 2：锚定延展（同时传入 `[原图, V-02 正视图, V-04 等轴测]` 作为参考）
 
@@ -41,6 +41,7 @@
 > **Stage 2 视觉门禁**：逐张检查五视图之间高度/宽长比/特征一一对应：
 > - 侧视与正视垂直高度（顶部到底部 `Z=0`）必须对齐；
 > - 顶视对称性与轮廓外接矩必须与侧视/正视匹配；
+> - 重复特征数量在五张图中必须一致（如灯罩圆点、按键、接口数量），多一件少一件都算不通过；
 > - 任何一张出现多余零件、漏件、透视歪斜（正交视图露顶面/侧面）或暖光残留，立刻定向重绘。
 
 ---

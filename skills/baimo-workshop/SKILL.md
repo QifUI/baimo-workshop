@@ -1,5 +1,6 @@
 ---
 name: baimo-workshop
+version: 1.0.1
 description: >-
   Generate standardized industrial design matte clay white models (orthographic front/side/top,
   45-degree isometric, and macro detail close-up) from product photos, sketches, or text briefs,
@@ -48,6 +49,8 @@ description: >-
    - `frameHeightMm = Math.round(deviceSpanYMm / ((bounds.bottom - bounds.top) / 100))`
 2. 补齐坐标系原点、基准面、工程尺寸对照表（`specs`）、4 个 `V-05` 热点（`detailHotspots`）、总成树（`assemblyTreeLines`）与 CMF 基线，写入当前工作区 `<projectId>.json`。
 
+> **精度说明**：云安全版下 `bounds` 由模型目测估算（对话环境无法逐像素测量），1:1 反算精度受限于此；如需像素级实测边界，改用本地完整版的 `measure_bounds.mjs`。`V-05` 微距的图框毫米按 `0.65×` 估算，非实测标定——严格意义上的 1:1 仅适用于三张正交视图与等轴测。
+
 ---
 
 ### Step 4：生成工程规格书与 ZIP 建模规范包
@@ -61,6 +64,12 @@ description: >-
 2. **打包全部 5 视图白模、原图参考与双格式规格书为 ZIP**：
    ```bash
    node scripts/export_kit_zip.js --spec ./<projectId>.json --images-dir ./white_models --original ./original.jpg --out ./output/<CODE>_Modeling_Kit.zip
+   ```
+
+   示例验证（仓库根目录执行，示例项目 `examples/mushlight-t1.json`，MushLight-T1 蘑菇灯）：
+   ```bash
+   node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/mushlight-t1.json --out-dir ./output
+   node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/mushlight-t1.json --out ./output/MushLight-T1_Modeling_Kit.zip
    ```
 
 ---

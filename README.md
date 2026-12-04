@@ -12,6 +12,8 @@
 
 Turn any product photo, sketch, or text brief into **standardized 5-view industrial design matte clay white models** (front / side / top orthographic, 45° isometric, and macro detail close-up), **1:1 millimeter CAD specifications (Markdown + JSON)**, and a **3D modeling reference kit ZIP**, with optional interactive offline HTML workbenches and Rhino / Blender alignment guides.
 
+当前版本：**v1.0.1**（[Releases](https://github.com/QifUI/baimo-workshop/releases)）
+
 ---
 
 <a id="preview-gallery"></a>
@@ -34,7 +36,7 @@ Turn any product photo, sketch, or text brief into **standardized 5-view industr
 
 1. **智能自适应尺寸定调**：支持直接出图（依据人体工学估算 `L × W × H mm` 并标注基准）与结构改型先确认再出图两种通道。
 2. **两阶段锚定生图与视觉质检**：先由原图生成正视 (`V-02`) 与 45° 等轴测 (`V-04`) 双锚点，质检通过后再联合传入 `[原图, V-02, V-04]` 生成侧视 (`V-01`)、顶视 (`V-03`) 与微距特写 (`V-05`)，有效避免多视图几何漂移。
-3. **1:1 像素包围盒反算**：基于 `bounds: { left, right, top, bottom }` 自动反算每张 4:3 图框代表的真实毫米跨度（`frameWidthMm × frameHeightMm`），方便直接导入 CAD / 三维软件按 1:1 比例贴图放样。
+3. **1:1 像素包围盒反算**：基于 `bounds: { left, right, top, bottom }` 自动反算每张 4:3 图框代表的真实毫米跨度（`frameWidthMm × frameHeightMm`），方便直接导入 CAD / 三维软件按 1:1 比例贴图放样。（精度说明：云安全版下 `bounds` 由模型目测估算，1:1 精度受限于此；像素级实测请用本地完整版的 `measure_bounds.mjs`；`V-05` 微距图框为 0.65× 估算值。）
 4. **工程规范导出与 3D 桥接**：自动校验 JSON 参数、输出双格式工程规格书（`.md` + `.json`）、打包标准 `Modeling_Kit.zip`，并附带 Rhino / Blender / SolidWorks 导入指引。
 
 ### 工作流程概览
@@ -54,6 +56,15 @@ Turn any product photo, sketch, or text brief into **standardized 5-view industr
         │
         ▼  交付：5 视图白模 + 毫米规格书 (MD/JSON) + Modeling_Kit.zip (+ 可选 HTML 工作台 / 3D 导入指引)
 ```
+
+### 快速验证（仓库根目录执行）
+
+```bash
+node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/mushlight-t1.json --out-dir ./output
+node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/mushlight-t1.json --out ./output/MushLight-T1_Modeling_Kit.zip
+```
+
+示例项目为 `examples/mushlight-t1.json`（MushLight-T1 蘑菇灯，136 × 136 × 168 mm），可直接跑通规格书生成与 ZIP 打包；其中 `bounds` 为示意值，实际项目请按 `project-schema.md` 实测后替换。
 
 <a id="installation"></a>
 ### 多平台安装方式
@@ -101,6 +112,8 @@ baimo-workshop/
 ├── README.md
 ├── LICENSE
 ├── plugin.json
+├── examples/
+│   └── mushlight-t1.json
 ├── docs/
 │   └── assets/
 │       ├── mushlight_iso_clay.jpg

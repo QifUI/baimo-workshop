@@ -1,9 +1,11 @@
 {
-  "name": "baimo-workshop",
   "author": "QifUI",
+  "description": "Generate standardized industrial design matte clay white models (5-view), millimeter CAD specs and 3D modeling kits from product photos, sketches, or text briefs.",
   "homepage": "https://github.com/QifUI/baimo-workshop",
+  "name": "baimo-workshop",
   "repository": {
     "type": "git",
     "url": "https://github.com/QifUI/baimo-workshop.git"
-  }
+  },
+  "version": "1.0.1"
 }
