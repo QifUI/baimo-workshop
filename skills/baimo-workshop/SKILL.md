@@ -1,6 +1,6 @@
 ---
 name: baimo-workshop
-version: 1.0.1
+version: 1.1.0
 description: >-
   Generate standardized industrial design matte clay white models (orthographic front/side/top,
   45-degree isometric, and macro detail close-up) from product photos, sketches, or text briefs,
@@ -42,14 +42,16 @@ description: >-
 
 ---
 
-### Step 3：像素包围盒标定与 JSON 组装
+### Step 3：像素包围盒自动标定与 JSON 组装
 
-1. 按照 [project-schema.md](./references/project-schema.md) 的像素测量算法与 1:1 反算公式，测算每张 4:3 图片内实体边界 `bounds: { left, right, top, bottom }`（取值 `0..100`），并计算：
-   - `frameWidthMm = Math.round(deviceSpanXMm / ((bounds.right - bounds.left) / 100))`
-   - `frameHeightMm = Math.round(deviceSpanYMm / ((bounds.bottom - bounds.top) / 100))`
-2. 补齐坐标系原点、基准面、工程尺寸对照表（`specs`）、4 个 `V-05` 热点（`detailHotspots`）、总成树（`assemblyTreeLines`）与 CMF 基线，写入当前工作区 `<projectId>.json`。
+1. 补齐坐标系原点、基准面、各视图 `src`/`deviceSpanXMm`/`deviceSpanYMm`、工程尺寸对照表（`specs`）、4 个 `V-05` 热点（`detailHotspots`）、总成树（`assemblyTreeLines`）与 CMF 基线，写入当前工作区 `<projectId>.json`。
+2. 运行技能包内置的**纯 JS 零依赖像素测距脚本**（支持 PNG / Baseline JPEG / BMP，无子进程无外网），自动逐像素测量 4 张主视图的实体边界 `bounds: { left, right, top, bottom }`（取值 `0..100`）并按 [project-schema.md](./references/project-schema.md) 反算回写 `frameWidthMm` 与 `frameHeightMm`：
+   ```bash
+   node scripts/measure_bounds.js --spec ./<projectId>.json --write
+   ```
+   （也可单独测图：`node scripts/measure_bounds.js ./white_models/side.jpg ./white_models/front.jpg`；若处于无脚本可执行的纯对话环境，再按 `project-schema.md` 算法估算。）
 
-> **精度说明**：云安全版下 `bounds` 由模型目测估算（对话环境无法逐像素测量），1:1 反算精度受限于此；如需像素级实测边界，改用本地完整版的 `measure_bounds.mjs`。`V-05` 微距的图框毫米按 `0.65×` 估算，非实测标定——严格意义上的 1:1 仅适用于三张正交视图与等轴测。
+> **精度说明**：`side`、`front`、`top`、`iso` 四张主视图由 `measure_bounds.js` 逐像素实测标定；`V-05` 微距视图的图框毫米仍采用 `0.65×` 估算值（默认跳过实测以免满幅特写覆写局部跨度），因此严格 1:1 CAD 对位请以三张正交视图为准。
 
 ---
 
@@ -68,6 +70,7 @@ description: >-
 
    示例验证（仓库根目录执行，示例项目 `examples/mushlight-t1.json`，MushLight-T1 蘑菇灯）：
    ```bash
+   node skills/baimo-workshop/scripts/measure_bounds.js --spec ./examples/mushlight-t1.json
    node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/mushlight-t1.json --out-dir ./output
    node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/mushlight-t1.json --out ./output/MushLight-T1_Modeling_Kit.zip
    ```

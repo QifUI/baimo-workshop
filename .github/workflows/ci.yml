@@ -1,0 +1,136 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Security, Privacy & Metadata Audit
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+
+            function walk(dir, out = []) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'release-assets') continue;
+                if (ent.isDirectory()) walk(full, out);
+                else if (ent.isFile()) out.push(full);
+              }
+              return out;
+            }
+
+            const skillFiles = walk('skills/baimo-workshop');
+            const mjsFiles = skillFiles.filter((f) => f.endsWith('.mjs'));
+            if (mjsFiles.length > 0) {
+              throw new Error('Unexpected .mjs files in cloud-safe skill: ' + mjsFiles.join(', '));
+            }
+
+            const forbiddenSkill = new RegExp([
+              'child_' + 'process', 'spawn' + 'Sync', 'exec' + 'Sync',
+              'power' + 'shell', 'python3 -c', 'process\\.env',
+              'GEMINI_API_' + 'KEY', 'fetch\\(', 'http:\\/\\/', 'https:\\/\\/',
+              '\\beval\\(', 'new ' + 'Function', '<scr' + 'ipt', 'innerHTML',
+              '[A-Za-z]:[\\\\/]Users[\\\\/]', 'Anti' + 'gravity[\\\\/]baimo'
+            ].join('|'), 'i');
+            for (const f of skillFiles) {
+              const txt = fs.readFileSync(f, 'utf8');
+              const m = txt.match(forbiddenSkill);
+              if (m) throw new Error('Security policy match in ' + f + ': ' + m[0]);
+            }
+
+            const privacyRe = new RegExp('[A-Za-z]:[\\\\/]Users[\\\\/]|Anti' + 'gravity[\\\\/]baimo', 'i');
+            const textExts = new Set(['.md', '.json', '.js', '.yml', '.yaml', '.html', '.txt']);
+            for (const f of walk('.')) {
+              if (!textExts.has(path.extname(f))) continue;
+              const txt = fs.readFileSync(f, 'utf8');
+              const m = txt.match(privacyRe);
+              if (m) throw new Error('Local privacy path match in ' + f + ': ' + m[0]);
+            }
+
+            const plugin = JSON.parse(fs.readFileSync('plugin.json', 'utf8'));
+            if (plugin.version !== '1.1.0') {
+              throw new Error('Expected plugin.json version 1.1.0, got: ' + plugin.version);
+            }
+            JSON.parse(fs.readFileSync('examples/mushlight-t1.json', 'utf8'));
+            JSON.parse(fs.readFileSync('docs/data/mushlight-t1.json', 'utf8'));
+            console.log('AUDIT_OK skillFiles=' + skillFiles.length);
+          "
+
+      - name: Pure-JS Pixel Calibration Regression
+        run: |
+          node -e "
+            const { execFileSync } = require('node:child_process');
+            const out = execFileSync(
+              'node',
+              [
+                'skills/baimo-workshop/scripts/measure_bounds.js',
+                'docs/assets/mushlight_ortho_front.jpg',
+                'docs/assets/mushlight_ortho_top.jpg',
+              ],
+              { encoding: 'utf8' }
+            );
+            const res = JSON.parse(out);
+            if (res.length !== 2 || !res[0].found || !res[1].found) {
+              throw new Error('Bounds measurement failed: ' + out);
+            }
+            const front = res[0].bounds;
+            const top = res[1].bounds;
+            if (front.left < 24 || front.left > 28 || front.right < 72 || front.right > 76) {
+              throw new Error('Front bounds out of expected range: ' + JSON.stringify(front));
+            }
+            if (top.left < 18 || top.left > 22 || top.right < 78 || top.right > 82) {
+              throw new Error('Top bounds out of expected range: ' + JSON.stringify(top));
+            }
+            console.log('PIXEL_BOUNDS_OK', JSON.stringify({ front, top }));
+          "
+
+      - name: End-to-End Spec & Modeling Kit ZIP Build
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const os = require('node:os');
+            const path = require('node:path');
+            const { execFileSync } = require('node:child_process');
+
+            const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'baimo-ci-'));
+            execFileSync('node', ['skills/baimo-workshop/scripts/build_specs.js', '--spec', 'examples/mushlight-t1.json', '--out-dir', tmp], { stdio: 'inherit' });
+            const zipOut = path.join(tmp, 'MushLight-T1_Modeling_Kit.zip');
+            execFileSync('node', ['skills/baimo-workshop/scripts/export_kit_zip.js', '--spec', 'examples/mushlight-t1.json', '--out', zipOut], { stdio: 'inherit' });
+
+            for (const f of ['MushLight-T1_Modeling_Spec.md', 'MushLight-T1_Modeling_Specs_mm.json', 'MushLight-T1_Modeling_Kit.zip']) {
+              const p = path.join(tmp, f);
+              if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
+                throw new Error('Missing or empty build artifact: ' + p);
+              }
+            }
+            fs.rmSync(tmp, { recursive: true, force: true });
+            console.log('E2E_BUILD_OK');
+          "
+
+      - name: Verify Demo Page Typography (>= 16px)
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const html = fs.readFileSync('docs/index.html', 'utf8');
+            const matches = [...html.matchAll(/font-size\s*:\s*([0-9.]+)(px|rem|em)/gi)];
+            const small = matches.filter((m) => (m[2].toLowerCase() === 'px' ? Number(m[1]) < 16 : Number(m[1]) < 1));
+            if (small.length > 0) {
+              throw new Error('Found font-size smaller than 16px: ' + JSON.stringify(small));
+            }
+            console.log('TYPOGRAPHY_OK checked=' + matches.length);
+          "
