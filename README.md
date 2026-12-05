@@ -1,26 +1,38 @@
-# WalkOne 白模工坊 Skill (`baimo-workshop`)
+# WalkOne 白模工坊 — Industrial Design 5-View Orthographic Clay & 1:1 CAD Skill (`baimo-workshop`)
 
 <p align="center">
   <a href="https://github.com/QifUI/baimo-workshop/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/version-v1.1.0-0f172a?style=flat-square" alt="Version v1.1.0"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square" alt="MIT License"></a>
   <a href="https://github.com/QifUI/baimo-workshop/actions/workflows/ci.yml"><img src="https://github.com/QifUI/baimo-workshop/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
   <a href="https://qifui.github.io/baimo-workshop/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-059669?style=flat-square" alt="Live Demo"></a>
+  <img src="https://img.shields.io/badge/Compatible-Claude_Code_%7C_Gemini_%7C_Antigravity_%7C_Cursor-1e293b?style=flat-square" alt="Compatible Agents">
 </p>
 
 <p align="center">
   <a href="https://qifui.github.io/baimo-workshop/"><strong>🌐 在线交互工作台演示 / Live Interactive Demo</strong></a> ·
   <a href="#中文说明">中文说明</a> ·
   <a href="#english-documentation">English</a> ·
-  <a href="#preview-gallery">效果预览 / Preview</a> ·
-  <a href="#installation">安装方式 / Installation</a> ·
+  <a href="#preview-gallery">五视图详情 / Gallery</a> ·
+  <a href="#installation">一键安装 / Install</a> ·
   <a href="#release-variants">发行版对比 / Variants</a>
 </p>
 
-将任意产品实拍图、手绘草图或文字方案，转化为**工业设计标准 5 视图哑光粘土白模**（正视 / 侧视 / 顶视 / 45° 等轴测 / 局部微距）、**像素级实测 1:1 毫米工程规格书（Markdown + JSON）** 与 **3D 建模规范包 ZIP**，并支持按需生成交互式离线 HTML 工作台或对接 Rhino / Blender 进行三视图底图对位。
+<p align="center">
+  <a href="https://qifui.github.io/baimo-workshop/">
+    <img src="docs/assets/social-preview.png" alt="WalkOne Baimo Workshop — 5-View Orthographic Clay Renders & 1:1 Millimeter CAD Reference Kit" width="100%">
+  </a>
+</p>
 
-Turn any product photo, sketch, or text brief into **standardized 5-view industrial design matte clay white models** (front / side / top orthographic, 45° isometric, and macro detail close-up), **pixel-calibrated 1:1 millimeter CAD specifications (Markdown + JSON)**, and a **3D modeling reference kit ZIP**, with optional interactive offline HTML workbenches and Rhino / Blender alignment guides.
+> **一键安装 / Quick Install**（支持 Claude Code / Gemini / Antigravity / Codex / Cursor）
+> ```bash
+> npx skills add QifUI/baimo-workshop
+> ```
 
-当前版本：**v1.1.0**（[Releases](https://github.com/QifUI/baimo-workshop/releases) · [在线演示](https://qifui.github.io/baimo-workshop/)）
+将任意产品实拍图、手绘草图或文字方案，转化为**工业设计标准 5 视图哑光粘土白模**（正视 / 侧视 / 顶视 / 45° 等轴测 / 局部微距）、**像素级实测 1:1 毫米工程规格书（Markdown + JSON）** 与 **3D 建模规范包 ZIP**，并支持按需生成交互式离线 HTML 工作台或对接 **Rhino / Blender / SolidWorks** 进行三视图底图 1:1 对位。
+
+Turn any product photo, sketch, or text brief into **standardized 5-view industrial design orthographic clay renders** (front / side / top orthographic, 45° isometric, and macro detail close-up), **pixel-calibrated 1:1 millimeter CAD reference specifications (Markdown + JSON)**, and a **3D modeling reference kit ZIP**, with optional interactive offline HTML workbenches and **Rhino / Blender / SolidWorks** alignment guides.
+
+当前版本：**v1.1.0**（[Releases](https://github.com/QifUI/baimo-workshop/releases) · [在线交互工作台](https://qifui.github.io/baimo-workshop/)）
 
 ---
 
