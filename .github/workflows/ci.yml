@@ -67,8 +67,8 @@ jobs:
           if (plugin.version !== '1.1.0') {
             throw new Error('Expected plugin.json version 1.1.0, got: ' + plugin.version);
           }
-          JSON.parse(fs.readFileSync('examples/mushlight-t1.json', 'utf8'));
-          JSON.parse(fs.readFileSync('docs/data/mushlight-t1.json', 'utf8'));
+          JSON.parse(fs.readFileSync('examples/laocoon-v1.json', 'utf8'));
+          JSON.parse(fs.readFileSync('docs/data/laocoon-v1.json', 'utf8'));
           console.log('AUDIT_OK skillFiles=' + skillFiles.length);
           EOF
 
@@ -80,8 +80,10 @@ jobs:
             'node',
             [
               'skills/baimo-workshop/scripts/measure_bounds.js',
-              'docs/assets/mushlight_ortho_front.jpg',
-              'docs/assets/mushlight_ortho_top.jpg',
+              '--delta',
+              '28',
+              'docs/assets/laocoon_front.jpg',
+              'docs/assets/laocoon_top.jpg',
             ],
             { encoding: 'utf8' }
           );
@@ -91,10 +93,10 @@ jobs:
           }
           const front = res[0].bounds;
           const top = res[1].bounds;
-          if (front.left < 24 || front.left > 28 || front.right < 72 || front.right > 76) {
+          if (front.left < 18 || front.left > 24 || front.right < 79 || front.right > 85) {
             throw new Error('Front bounds out of expected range: ' + JSON.stringify(front));
           }
-          if (top.left < 18 || top.left > 22 || top.right < 78 || top.right > 82) {
+          if (top.left < 4 || top.left > 10 || top.right < 84 || top.right > 90) {
             throw new Error('Top bounds out of expected range: ' + JSON.stringify(top));
           }
           console.log('PIXEL_BOUNDS_OK', JSON.stringify({ front, top }));
@@ -109,11 +111,11 @@ jobs:
           const { execFileSync } = require('node:child_process');
 
           const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'baimo-ci-'));
-          execFileSync('node', ['skills/baimo-workshop/scripts/build_specs.js', '--spec', 'examples/mushlight-t1.json', '--out-dir', tmp], { stdio: 'inherit' });
-          const zipOut = path.join(tmp, 'MushLight-T1_Modeling_Kit.zip');
-          execFileSync('node', ['skills/baimo-workshop/scripts/export_kit_zip.js', '--spec', 'examples/mushlight-t1.json', '--out', zipOut], { stdio: 'inherit' });
+          execFileSync('node', ['skills/baimo-workshop/scripts/build_specs.js', '--spec', 'examples/laocoon-v1.json', '--out-dir', tmp], { stdio: 'inherit' });
+          const zipOut = path.join(tmp, 'Laocoon-V1_Modeling_Kit.zip');
+          execFileSync('node', ['skills/baimo-workshop/scripts/export_kit_zip.js', '--spec', 'examples/laocoon-v1.json', '--out', zipOut], { stdio: 'inherit' });
 
-          for (const f of ['MushLight-T1_Modeling_Spec.md', 'MushLight-T1_Modeling_Specs_mm.json', 'MushLight-T1_Modeling_Kit.zip']) {
+          for (const f of ['Laocoon-V1_Modeling_Spec.md', 'Laocoon-V1_Modeling_Specs_mm.json', 'Laocoon-V1_Modeling_Kit.zip']) {
             const p = path.join(tmp, f);
             if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
               throw new Error('Missing or empty build artifact: ' + p);

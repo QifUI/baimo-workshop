@@ -1,0 +1,501 @@
+{
+  "id": "laocoon",
+  "shortLabel": "拉奥孔群雕",
+  "subtitle": "梵蒂冈博物馆《拉奥孔与儿子们》1957 屈臂复原版 · 1:1 古典群雕哑光白模",
+  "materialFootnote": "材质规范：哑光陶瓷白人物群雕与巨蛇 · 冷浅灰矩形祭坛与底座 · 深雕缝隙柔和 AO · 纯净无字白模",
+  "blueprintSummary": {
+    "dimensions": "1630 × 1120 × 2080 mm",
+    "modules": "中央拉奥孔 · 左/右两子 · 双海蛇 · 祭坛底座",
+    "cmf": "哑光陶瓷白 + 冷灰石膏底座"
+  },
+  "detailPanelSubtitle": "V-05 · 解剖与深雕解析",
+  "detailPanelTitle": "面部痛感、须发卷曲、颈肌扭转与左肋蛇咬",
+  "detailPanelDescription": "供 ZBrush / Blender / Rhino 数字雕塑与高精度 3D 打印拆件参考，清晰呈现拉奥孔眉眼痛苦表情、深钻孔阴刻须发卷曲、胸锁乳突肌反扭张力以及巨蛇咬合左肋腹外斜肌的交错拓扑关系。",
+  "originalImagePath": "./assets/laocoon_original.jpg",
+  "originalImageAlt": "梵蒂冈博物馆《拉奥孔与儿子们》（1957 屈臂复原版）原作实拍参考图",
+  "originalImageTag": "博物馆展厅深色背景、大理石年代包浆与接缝痕迹",
+  "meta": {
+    "code": "Laocoon-V1",
+    "name": "拉奥孔与儿子们古典群雕白模",
+    "enName": "Laocoon and His Sons Classical Sculpture Group",
+    "lengthMm": 1630,
+    "widthMm": 1120,
+    "bodyHeightMm": 1840,
+    "totalHeightMm": 2080
+  },
+  "coordinateOriginNote": {
+    "xAxis": "正面左右对称基准中心为 `X = 0`（左小儿子 → 拉奥孔 → 右大儿子，总展宽 `-815 → +815 mm`，跨度 `1630 mm`）",
+    "yAxis": "底座前缘至背面衣褶前后进深方向为 `+Y`（总进深 `0 → 1120 mm`）",
+    "zAxis": "矩形阶梯底座接地底面为 `Z = 0 mm`（向上为 `+Z`，头顶参考高程 `1840 mm`，屈曲右肘最高点 `2080 mm`）"
+  },
+  "datumPlanes": [
+    {
+      "zLabel": "Z = 0 mm",
+      "description": "矩形阶梯底座底面平地接触基准面"
+    },
+    {
+      "zLabel": "Z = 180 mm",
+      "description": "三级大理石底座顶面与双子及拉奥孔足部踏立高程"
+    },
+    {
+      "zLabel": "Z = 680 mm",
+      "description": "中央方形祭坛坐台顶面（拉奥孔臀部承托基准）"
+    },
+    {
+      "zLabel": "Z = 1220 mm",
+      "description": "左肋巨蛇咬合点与躯干 S 形扭转核心截面"
+    },
+    {
+      "zLabel": "Z = 1840 mm",
+      "description": "拉奥孔向左侧昂仰头颅发冠参考高程"
+    },
+    {
+      "zLabel": "Z = 2080 mm",
+      "description": "1957 复原屈曲右肘最高点总包络平面"
+    }
+  ],
+  "datumJsonPlanes": {
+    "groundPlaneZ": 0,
+    "plinthTopZ": 180,
+    "altarSeatZ": 680,
+    "serpentBiteFlankZ": 1220,
+    "headCrownZ": 1840,
+    "bentRightElbowApexZ": 2080
+  },
+  "views": {
+    "side": {
+      "id": "side",
+      "code": "V-01",
+      "title": "侧视主视图",
+      "enTitle": "Side Orthographic Elevation",
+      "projectionNote": "第一角投影 · 严格 90° 右侧正交 · 呈现前后进深纵深、大儿子披风与祭坛侧廓",
+      "src": "./assets/laocoon_side.jpg",
+      "frameWidthMm": 3146,
+      "frameHeightMm": 2232,
+      "deviceSpanXMm": 1120,
+      "deviceSpanYMm": 2080,
+      "bounds": {
+        "left": 32.9,
+        "right": 68.5,
+        "top": 4.5,
+        "bottom": 97.7
+      },
+      "axisX": "Y",
+      "axisY": "Z",
+      "dimensions": [
+        {
+          "id": "laocoon-side-total-height",
+          "orientation": "vertical",
+          "x1": 79,
+          "y1": 4.5,
+          "x2": 79,
+          "y2": 97.7,
+          "extFrom1": [
+            52,
+            4.5
+          ],
+          "extFrom2": [
+            68.5,
+            97.7
+          ],
+          "label": "群雕总高 2080 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "laocoon-side-altar-height",
+          "orientation": "vertical",
+          "x1": 21,
+          "y1": 66.5,
+          "x2": 21,
+          "y2": 97.7,
+          "extFrom1": [
+            34,
+            66.5
+          ],
+          "extFrom2": [
+            32.9,
+            97.7
+          ],
+          "label": "祭坛坐台 680 mm",
+          "accent": "neutral"
+        },
+        {
+          "id": "laocoon-side-depth",
+          "orientation": "horizontal",
+          "x1": 32.9,
+          "y1": 98.8,
+          "x2": 68.5,
+          "y2": 98.8,
+          "extFrom1": [
+            32.9,
+            97.7
+          ],
+          "extFrom2": [
+            68.5,
+            97.7
+          ],
+          "label": "前后进深 1120 mm",
+          "accent": "wheel"
+        }
+      ]
+    },
+    "front": {
+      "id": "front",
+      "code": "V-02",
+      "title": "正视主立面",
+      "enTitle": "Front Orthographic Elevation",
+      "projectionNote": "第一角投影 · 严格 0° 眼平正交 · 锁定 1957 屈臂复原版三人物与双蛇全貌",
+      "src": "./assets/laocoon_front.jpg",
+      "frameWidthMm": 2681,
+      "frameHeightMm": 2215,
+      "deviceSpanXMm": 1630,
+      "deviceSpanYMm": 2080,
+      "bounds": {
+        "left": 21.2,
+        "right": 82,
+        "top": 3.8,
+        "bottom": 97.7
+      },
+      "axisX": "X",
+      "axisY": "Z",
+      "dimensions": [
+        {
+          "id": "laocoon-front-width",
+          "orientation": "horizontal",
+          "x1": 21.2,
+          "y1": 98.8,
+          "x2": 82,
+          "y2": 98.8,
+          "extFrom1": [
+            21.2,
+            97.7
+          ],
+          "extFrom2": [
+            82,
+            97.7
+          ],
+          "label": "正面总展宽 1630 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "laocoon-front-total-height",
+          "orientation": "vertical",
+          "x1": 11.5,
+          "y1": 3.8,
+          "x2": 11.5,
+          "y2": 97.7,
+          "extFrom1": [
+            44,
+            3.8
+          ],
+          "extFrom2": [
+            21.2,
+            97.7
+          ],
+          "label": "右肘总高 2080 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "laocoon-front-head-height",
+          "orientation": "vertical",
+          "x1": 90.5,
+          "y1": 14.2,
+          "x2": 90.5,
+          "y2": 97.7,
+          "extFrom1": [
+            52,
+            14.2
+          ],
+          "extFrom2": [
+            82,
+            97.7
+          ],
+          "label": "头顶参考 ~1840 mm",
+          "accent": "neutral"
+        }
+      ]
+    },
+    "top": {
+      "id": "top",
+      "code": "V-03",
+      "title": "俯视顶视图",
+      "enTitle": "Top Orthographic Plan",
+      "projectionNote": "第一角投影 · 严格 90° 垂直俯视 · 呈现三人物占地排布、双蛇绕行与矩形底座边界",
+      "src": "./assets/laocoon_top.jpg",
+      "frameWidthMm": 2022,
+      "frameHeightMm": 1511,
+      "deviceSpanXMm": 1630,
+      "deviceSpanYMm": 1120,
+      "bounds": {
+        "left": 7,
+        "right": 87.6,
+        "top": 14.5,
+        "bottom": 88.6
+      },
+      "axisX": "X",
+      "axisY": "Y",
+      "dimensions": [
+        {
+          "id": "laocoon-top-width",
+          "orientation": "horizontal",
+          "x1": 16.2,
+          "y1": 7.5,
+          "x2": 87.6,
+          "y2": 7.5,
+          "extFrom1": [
+            16.2,
+            14.5
+          ],
+          "extFrom2": [
+            87.6,
+            14.5
+          ],
+          "label": "正面横展 X 1630 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "laocoon-top-depth",
+          "orientation": "vertical",
+          "x1": 93.8,
+          "y1": 14.5,
+          "x2": 93.8,
+          "y2": 88.6,
+          "extFrom1": [
+            87.6,
+            14.5
+          ],
+          "extFrom2": [
+            87.6,
+            88.6
+          ],
+          "label": "前后进深 Y 1120 mm",
+          "accent": "wheel"
+        }
+      ]
+    },
+    "iso": {
+      "id": "iso",
+      "code": "V-04",
+      "title": "45° 等轴测白模",
+      "enTitle": "Isometric 3D Clay Reference",
+      "projectionNote": "前右侧 45° 等轴测棚拍白模 · 清晰表达人体空间错位、蛇身立体盘绕与阶梯底座纵深",
+      "src": "./assets/laocoon_iso.jpg",
+      "frameWidthMm": 2571,
+      "frameHeightMm": 2217,
+      "deviceSpanXMm": 1630,
+      "deviceSpanYMm": 2080,
+      "bounds": {
+        "left": 17.7,
+        "right": 81.1,
+        "top": 3.5,
+        "bottom": 97.3
+      },
+      "axisX": "X",
+      "axisY": "Z",
+      "dimensions": []
+    },
+    "detail": {
+      "id": "detail",
+      "code": "V-05",
+      "title": "头部与躯干微距特写",
+      "enTitle": "Macro Detail Clay Reference",
+      "projectionNote": "3/4 局部微距白模 · 聚焦痛苦面容、深雕须发、颈肩肌肉张力与左肋巨蛇咬合接触面",
+      "src": "./assets/laocoon_detail.jpg",
+      "frameWidthMm": 825,
+      "frameHeightMm": 970,
+      "deviceSpanXMm": 780,
+      "deviceSpanYMm": 920,
+      "bounds": {
+        "left": 5.2,
+        "right": 99.8,
+        "top": 5,
+        "bottom": 99.8
+      },
+      "axisX": "X",
+      "axisY": "Z",
+      "dimensions": []
+    }
+  },
+  "specs": [
+    {
+      "id": "restoration-version",
+      "label": "雕塑复原版本",
+      "original": "梵蒂冈馆藏原石拼合",
+      "upgraded": "1957 波拉克屈臂复原版",
+      "unit": "",
+      "changed": true,
+      "note": "严格锁定拉奥孔右臂向头后弯曲的考古原貌，排除早期文艺复兴直臂上举误改版本"
+    },
+    {
+      "id": "cutout-purify",
+      "label": "背景与材质净化",
+      "original": "展厅灰棕墙+石斑裂隙",
+      "upgraded": "纯净 #FFFFFF 棚拍白模",
+      "unit": "",
+      "changed": true,
+      "note": "剥离博物馆展厅暗背景、年代泛黄大理石包浆与修补接缝，还原纯净哑光雕塑形体"
+    },
+    {
+      "id": "total-dims",
+      "label": "1:1 原作包络尺寸",
+      "original": "博物馆实测基准",
+      "upgraded": "1630 × 1120 × 2080",
+      "unit": "mm",
+      "note": "梵蒂冈庇奥-克莱门蒂诺馆官方公开外形规格（下游 3D 打印可按 1:8 / 1:6 等比缩放）"
+    },
+    {
+      "id": "head-crown",
+      "label": "拉奥孔头顶高程",
+      "original": "正立面比例推算",
+      "upgraded": "~1840",
+      "unit": "mm",
+      "note": "估算基准（按原作可微调）：从接地底面 Z=0 至头部发冠最高点垂直高程"
+    },
+    {
+      "id": "altar-seat",
+      "label": "方形祭坛坐台高度",
+      "original": "群雕承托核心块体",
+      "upgraded": "~680",
+      "unit": "mm",
+      "note": "估算基准：三级矩形底座以上方形祭坛顶面高程，承托拉奥孔躯干重心与垂坠披风"
+    },
+    {
+      "id": "plinth-height",
+      "label": "矩形阶梯底座厚度",
+      "original": "底层接地基座",
+      "upgraded": "~180",
+      "unit": "mm",
+      "note": "估算基准：三层阶梯式矩形底座总厚，采用冷浅灰 #C2C8D2 与上方群雕形成视觉分级"
+    },
+    {
+      "id": "composition-modules",
+      "label": "核心群雕拆件组成",
+      "original": "一体/多块大理石拼接",
+      "upgraded": "3 人 + 2 蛇 + 1 祭坛底座",
+      "unit": "组",
+      "note": "中央拉奥孔、左侧小儿子、右侧大儿子、两条海蛇及祭坛底座，支持高精度布尔拆件打印"
+    },
+    {
+      "id": "cmf-standard",
+      "label": "白模材质规范",
+      "original": "卡拉拉大理石反光",
+      "upgraded": "哑光陶瓷白 + 冷灰底座",
+      "unit": "",
+      "changed": true,
+      "note": "主群雕 #EEF0F4（粗糙度 0.42）+ 祭坛底座 #C2C8D2（粗糙度 0.56），强化肌肉转折可读性"
+    }
+  ],
+  "detailHotspots": [
+    {
+      "id": "h1",
+      "x": 51,
+      "y": 20,
+      "title": "拉奥孔痛苦眉眼与面部解剖",
+      "spec": "深陷眼窝 · 紧蹙皱眉肌 · 微张呼吸口唇",
+      "modelingTip": "雕刻时先定额结节与眉弓八字形折角，保持鼻梁至人中微歪斜以强化嘶喊张力；眼轮匝肌与下眼睑保留锐利阴刻暗影。"
+    },
+    {
+      "id": "h2",
+      "x": 44,
+      "y": 31,
+      "title": "巴洛克式深雕卷发与胡须簇",
+      "spec": "多层大块面起型 · 深钻孔式负空间阴影",
+      "modelingTip": "切忌一上来雕刻单根发丝！先用 ClayBuildup 拉出 S 形卷发大组团，再用 DamStandard 与深孔笔刷在簇间挖出强 AO 底凹。"
+    },
+    {
+      "id": "h3",
+      "x": 41,
+      "y": 40,
+      "title": "颈部胸锁乳突肌与肩胸反扭张力",
+      "spec": "头颅左倾仰视 · 锁骨上提 · 胸大肌拉伸",
+      "modelingTip": "重点塑造右侧绷紧的胸锁乳突肌起止点（乳突至胸骨柄）与深陷锁骨上窝，体块动势线呈现典型希腊化 S 形反扭。"
+    },
+    {
+      "id": "h4",
+      "x": 68,
+      "y": 90,
+      "title": "左肋巨蛇咬合点与躯干穿插",
+      "spec": "蛇吻压迫腹外斜肌 · 分件插榫建议 ≥ 12 mm",
+      "modelingTip": "蛇头咬合左腰肋时需雕塑出肌肉受压内凹与表皮挤压褶皱；若做 3D 打印拆件，建议沿蛇颈隐蔽环纹处设防呆扁榫。"
+    }
+  ],
+  "changeSummary": [
+    {
+      "index": "01",
+      "title": "考古版本核验 · 锁定 1957 屈臂原貌",
+      "detail": "依据梵蒂冈博物馆庇奥-克莱门蒂诺馆馆藏实拍照生成，严格保证拉奥孔右臂向头后屈折，杜绝早期直臂误修形态。"
+    },
+    {
+      "index": "02",
+      "title": "剥离展厅光影 · 统一哑光石膏白模",
+      "detail": "去除博物馆暗棕墙面、大理石岁月泛黄斑痕与修补裂纹，重塑为高读形度的 #EEF0F4 陶瓷白人物 + #C2C8D2 冷灰底座。"
+    },
+    {
+      "index": "03",
+      "title": "1:1 博物馆实物毫米包围盒标定",
+      "detail": "按 1630 × 1120 × 2080 mm 官方实测外形及自动扫描像素边界反算图框比例尺，鼠标悬停即可实时读出毫米空间坐标。"
+    },
+    {
+      "index": "04",
+      "title": "五视图锚定对齐 · 直通数字雕刻参考",
+      "detail": "正视与侧视严格锁定 Z=0 地平线与 2080 mm 顶高对齐，配套解剖/须发/蛇咬特写热点，可直接用于 ZBrush / Blender / Rhino 建模。"
+    }
+  ],
+  "assemblyTreeLines": [
+    "Laocoon_V1_Master_Sculpture",
+    "├── 01_Laocoon_Central_Figure    # 中央拉奥孔主体（1957 屈臂复原姿态）",
+    "│   ├── 01A_Head_Beard_Curls       # 昂仰头颅、痛苦五官与深雕卷曲须发",
+    "│   ├── 01B_Torso_Bent_RightArm    # S 形反扭躯干、绷紧胸腹肌与后折右臂",
+    "│   └── 01C_Legs_LeftArm_Grip      # 前伸双腿、下压左臂及抓蛇左手掌",
+    "├── 02_Left_Younger_Son          # 左侧濒死仰倒小儿子分件",
+    "├── 03_Right_Older_Son           # 右侧回首挣脱大儿子与垂坠披风",
+    "├── 04_Twin_Sea_Serpents         # 两条海蛇三维空间穿插缠绕分件",
+    "│   ├── 04A_Upper_FlankBite_Serpent# 咬合拉奥孔左肋并缠绕肩臂的海蛇",
+    "│   └── 04B_Lower_Coiling_Serpent  # 缠绕双腿与大儿子脚踝的海蛇",
+    "└── 05_Altar_Drapery_Plinth      # 方形祭坛、垂褶布料与三级矩形底座（#C2C8D2）"
+  ],
+  "cmfRows": [
+    {
+      "group": "人物群雕 / 海蛇 / 披风",
+      "material": "哑光陶瓷白石膏粘土 (Matte Ceramic White)",
+      "hex": "#EEF0F4",
+      "metallic": "0.00",
+      "roughness": "0.40–0.45",
+      "note": "柔和漫反射突出肌肉解剖起止点、衣褶转折与深雕发丝体积"
+    },
+    {
+      "group": "方形祭坛与三级矩形底座",
+      "material": "冷浅灰工程石膏 (Cool Matte Grey)",
+      "hex": "#C2C8D2",
+      "metallic": "0.00",
+      "roughness": "0.52–0.58",
+      "note": "在单色白模体系内微弱区分建筑基座与有机雕塑主体"
+    },
+    {
+      "group": "深雕底凹与接触缝 AO 参照",
+      "material": "暗石墨阴刻参照 (Dark Graphite AO)",
+      "hex": "#454C56",
+      "metallic": "0.10",
+      "roughness": "0.42",
+      "note": "对应须发深钻孔、眼窝及巨蛇与躯干交界处的强闭塞阴影参考"
+    }
+  ],
+  "clayStyle": {
+    "primaryShell": {
+      "name": "Matte Ceramic White",
+      "hex": "#EEF0F4",
+      "roughness": 0.42
+    },
+    "ergonomicPads": {
+      "name": "Cool Matte Light Grey",
+      "hex": "#C2C8D2",
+      "roughness": 0.56
+    },
+    "structuralJoints": {
+      "name": "Dark Matte Graphite",
+      "hex": "#454C56",
+      "metallic": 0.1,
+      "roughness": 0.42
+    }
+  }
+}

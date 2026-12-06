@@ -37,17 +37,18 @@ Turn any product photo, sketch, or text brief into **standardized 5-view industr
 ---
 
 <a id="preview-gallery"></a>
-## 效果预览 / Preview Gallery (`MushLight-T1`)
+## 效果预览 / Preview Gallery (`Laocoon-V1` 拉奥孔与儿子们)
 
-> 点击体验完整交互演示（支持 5 视图切换、像素包围盒叠加、1:1 图框尺度与 `V-05` 热点联动）：[https://qifui.github.io/baimo-workshop/](https://qifui.github.io/baimo-workshop/)
+> 🌐 在线交互工作台（5 视图切换、像素包围盒叠加、鼠标毫米级测量、1:1 图框尺度与 `V-05` 热点联动）：[https://qifui.github.io/baimo-workshop/](https://qifui.github.io/baimo-workshop/)  
+> 📦 下载完整 3D 建模规范包 ZIP（含 5 视图白模、原始馆藏参考照、JSON/MD 规格书）：[Laocoon-V1_Modeling_Kit.zip](docs/downloads/Laocoon-V1_Modeling_Kit.zip)
 
 | 45° 等轴测白模 (`V-04` Isometric) | 正视正交 (`V-02` Front Ortho) | 侧视正交 (`V-01` Side Ortho) |
 | :---: | :---: | :---: |
-| ![Isometric Clay](docs/assets/mushlight_iso_clay.jpg) | ![Front Ortho](docs/assets/mushlight_ortho_front.jpg) | ![Side Ortho](docs/assets/mushlight_ortho_side.jpg) |
+| ![Isometric Clay](docs/assets/laocoon_iso.jpg) | ![Front Ortho](docs/assets/laocoon_front.jpg) | ![Side Ortho](docs/assets/laocoon_side.jpg) |
 
-| 顶视正交 (`V-03` Top Ortho) | 局部结构微距 (`V-05` Macro Detail) |
-| :---: | :---: |
-| ![Top Ortho](docs/assets/mushlight_ortho_top.jpg) | ![Macro Detail](docs/assets/mushlight_detail_clay.jpg) |
+| 顶视正交 (`V-03` Top Ortho) | 局部结构微距 (`V-05` Macro Detail) | Blender 3D 雕塑成品 |
+| :---: | :---: | :---: |
+| ![Top Ortho](docs/assets/laocoon_top.jpg) | ![Macro Detail](docs/assets/laocoon_detail.jpg) | ![Blender 3D Sculpture](docs/assets/laocoon_blender_3d.jpg) |
 
 ---
 
@@ -82,12 +83,12 @@ Turn any product photo, sketch, or text brief into **standardized 5-view industr
 ### 快速验证（仓库根目录执行）
 
 ```bash
-node skills/baimo-workshop/scripts/measure_bounds.js --spec ./examples/mushlight-t1.json
-node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/mushlight-t1.json --out-dir ./output
-node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/mushlight-t1.json --out ./output/MushLight-T1_Modeling_Kit.zip
+node skills/baimo-workshop/scripts/measure_bounds.js --delta 28 --spec ./examples/laocoon-v1.json
+node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/laocoon-v1.json --out-dir ./output
+node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/laocoon-v1.json --out ./output/Laocoon-V1_Modeling_Kit.zip
 ```
 
-示例项目 `examples/mushlight-t1.json`（MushLight-T1 蘑菇灯，`136 × 136 × 168 mm`）包含经 `measure_bounds.js` 实测校准的 4 视图 `bounds`、完整工程尺寸标注与 4 个微距热点，可直接跑通全链路测距、规格书生成与 ZIP 打包。
+示例项目 `examples/laocoon-v1.json`（Laocoon-V1《拉奥孔与儿子们》1957 屈臂复原版，`1630 × 1120 × 2080 mm`）包含经 `measure_bounds.js` 实测校准的 4 视图 `bounds`、完整工程尺寸标注与 4 个微距热点，可直接跑通全链路测距、规格书生成与 ZIP 打包。
 
 <a id="installation"></a>
 ### 多平台安装方式
@@ -137,11 +138,13 @@ baimo-workshop/
 ├── LICENSE
 ├── plugin.json
 ├── examples/
-│   └── mushlight-t1.json           # 格式化真实实测 MushLight-T1 完整示例
+│   └── laocoon-v1.json             # 格式化真实实测 Laocoon-V1 完整示例
 ├── docs/
+│   ├── .nojekyll
 │   ├── index.html                  # GitHub Pages 在线交互白模演示台
-│   ├── data/mushlight-t1.json
-│   └── assets/                     # 5 视图蘑菇灯白模预览图
+│   ├── data/laocoon-v1.json
+│   ├── downloads/Laocoon-V1_Modeling_Kit.zip
+│   └── assets/                     # 拉奥孔 5 视图白模、Blender 3D 成品图与横幅
 └── skills/
     └── baimo-workshop/
         ├── SKILL.md
@@ -180,12 +183,12 @@ npx skills add QifUI/baimo-workshop
 agy plugin install https://github.com/QifUI/baimo-workshop
 ```
 
-Run end-to-end verification from the repository root using the bundled `MushLight-T1` (`136 × 136 × 168 mm`) example:
+Run end-to-end verification from the repository root using the bundled `Laocoon-V1` (*Laocoön and His Sons*, `1630 × 1120 × 2080 mm`) example:
 
 ```bash
-node skills/baimo-workshop/scripts/measure_bounds.js --spec ./examples/mushlight-t1.json
-node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/mushlight-t1.json --out-dir ./output
-node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/mushlight-t1.json --out ./output/MushLight-T1_Modeling_Kit.zip
+node skills/baimo-workshop/scripts/measure_bounds.js --delta 28 --spec ./examples/laocoon-v1.json
+node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/laocoon-v1.json --out-dir ./output
+node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/laocoon-v1.json --out ./output/Laocoon-V1_Modeling_Kit.zip
 ```
 
 ## License
