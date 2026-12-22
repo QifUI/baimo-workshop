@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23ffffff'%3E%E2%97%87%3C/text%3E%3C/svg%3E" />
   <title>白模工坊 · 5 视图白模与 1:1 CAD 在线交互工作台</title>
   <style>
     :root {
@@ -92,6 +93,7 @@
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -928,15 +930,21 @@
             manifest.cases
               .map(
                 (c) =>
-                  '<button type="button" class="case-btn" data-case-id="' + esc(c.id) + '">' +
+                  '<a class="case-btn" href="?case=' + encodeURIComponent(c.id) + '" data-case-id="' + esc(c.id) + '">' +
                   '<span>' + esc(c.label) + '</span>' +
                   '<span class="case-tag">' + esc(c.tag) + '</span>' +
-                  '</button>'
+                  '</a>'
               )
               .join('');
 
-          pillsWrap.querySelectorAll('.case-btn').forEach((btn) => {
-            btn.addEventListener('click', () => loadCase(btn.dataset.caseId, true));
+          pillsWrap.querySelectorAll('.case-btn').forEach((link) => {
+            link.addEventListener('click', (e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              loadCase(link.dataset.caseId, true).catch(() => {
+                window.location.href = link.getAttribute('href');
+              });
+            });
           });
 
           const params = new URLSearchParams(window.location.search);
