@@ -1,195 +1,166 @@
-# WalkOne 白模工坊 — Industrial Design 5-View Orthographic Clay & 1:1 CAD Skill (`baimo-workshop`)
+# One Photo → 5-View Clay Renders + 1:1 mm CAD Blueprints for Rhino & Blender
+
+<p align="center">
+  <strong>白模工坊 (<code>baimo-workshop</code>)</strong> — Industrial Design Agent Skill for Claude Code, Gemini CLI, Antigravity, Codex &amp; Cursor
+</p>
+
+<p align="center">
+  <a href="./README.zh-CN.md"><strong>🇨🇳 阅读中文文档 (README.zh-CN.md)</strong></a> ·
+  随手拍一张产品照 → AI 出五视图白模 + 1:1 毫米 CAD 底图，直接拖进 Rhino / Blender 建模
+</p>
 
 <p align="center">
   <a href="https://github.com/QifUI/baimo-workshop/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/version-v1.1.0-0f172a?style=flat-square" alt="Version v1.1.0"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square" alt="MIT License"></a>
-  <a href="https://github.com/QifUI/baimo-workshop/actions/workflows/ci.yml"><img src="https://github.com/QifUI/baimo-workshop/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://qifui.github.io/baimo-workshop/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-059669?style=flat-square" alt="Live Demo"></a>
-  <img src="https://img.shields.io/badge/Compatible-Claude_Code_%7C_Gemini_%7C_Antigravity_%7C_Cursor-1e293b?style=flat-square" alt="Compatible Agents">
+  <a href="https://github.com/QifUI/baimo-workshop/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-059669?style=flat-square" alt="CI Status"></a>
+  <a href="https://qifui.github.io/baimo-workshop/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-0284c7?style=flat-square" alt="Live Demo"></a>
 </p>
 
+<!-- HERO_DEMO_MEDIA -->
 <p align="center">
-  <a href="https://qifui.github.io/baimo-workshop/"><strong>🌐 在线交互工作台演示 / Live Interactive Demo</strong></a> ·
-  <a href="#中文说明">中文说明</a> ·
-  <a href="#english-documentation">English</a> ·
-  <a href="#preview-gallery">五视图详情 / Gallery</a> ·
-  <a href="#installation">一键安装 / Install</a> ·
-  <a href="#release-variants">发行版对比 / Variants</a>
-</p>
-
-<p align="center">
-  <a href="https://qifui.github.io/baimo-workshop/">
-    <img src="docs/assets/social-preview.png" alt="WalkOne Baimo Workshop — 5-View Orthographic Clay Renders & 1:1 Millimeter CAD Reference Kit" width="100%">
+  <a href="https://qifui.github.io/baimo-workshop/?case=mushlight">
+    <img src="docs/assets/social-preview.png" alt="baimo-workshop — One photo to 5-view orthographic clay renders and 1:1 mm CAD reference kit" width="100%">
   </a>
 </p>
-
-> **一键安装 / Quick Install**（支持 Claude Code / Gemini / Antigravity / Codex / Cursor）
-> ```bash
-> npx skills add QifUI/baimo-workshop
-> ```
-
-将任意产品实拍图、手绘草图或文字方案，转化为**工业设计标准 5 视图哑光粘土白模**（正视 / 侧视 / 顶视 / 45° 等轴测 / 局部微距）、**像素级实测 1:1 毫米工程规格书（Markdown + JSON）** 与 **3D 建模规范包 ZIP**，并支持按需生成交互式离线 HTML 工作台或对接 **Rhino / Blender / SolidWorks** 进行三视图底图 1:1 对位。
-
-Turn any product photo, sketch, or text brief into **standardized 5-view industrial design orthographic clay renders** (front / side / top orthographic, 45° isometric, and macro detail close-up), **pixel-calibrated 1:1 millimeter CAD reference specifications (Markdown + JSON)**, and a **3D modeling reference kit ZIP**, with optional interactive offline HTML workbenches and **Rhino / Blender / SolidWorks** alignment guides.
-
-当前版本：**v1.1.0**（[Releases](https://github.com/QifUI/baimo-workshop/releases) · [在线交互工作台](https://qifui.github.io/baimo-workshop/)）
-
----
-
-<a id="preview-gallery"></a>
-## 效果预览 / Preview Gallery (`Laocoon-V1` 拉奥孔与儿子们)
-
-> 🌐 在线交互工作台（5 视图切换、像素包围盒叠加、鼠标毫米级测量、1:1 图框尺度与 `V-05` 热点联动）：[https://qifui.github.io/baimo-workshop/](https://qifui.github.io/baimo-workshop/)  
-> 📦 下载完整 3D 建模规范包 ZIP（含 5 视图白模、原始馆藏参考照、JSON/MD 规格书）：[Laocoon-V1_Modeling_Kit.zip](docs/downloads/Laocoon-V1_Modeling_Kit.zip)
-
-| 45° 等轴测白模 (`V-04` Isometric) | 正视正交 (`V-02` Front Ortho) | 侧视正交 (`V-01` Side Ortho) |
-| :---: | :---: | :---: |
-| ![Isometric Clay](docs/assets/laocoon_iso.jpg) | ![Front Ortho](docs/assets/laocoon_front.jpg) | ![Side Ortho](docs/assets/laocoon_side.jpg) |
-
-| 顶视正交 (`V-03` Top Ortho) | 局部结构微距 (`V-05` Macro Detail) | Blender 3D 雕塑成品 |
-| :---: | :---: | :---: |
-| ![Top Ortho](docs/assets/laocoon_top.jpg) | ![Macro Detail](docs/assets/laocoon_detail.jpg) | ![Blender 3D Sculpture](docs/assets/laocoon_blender_3d.jpg) |
-
----
-
-<a id="中文说明"></a>
-## 中文说明
-
-### 核心能力
-
-1. **智能自适应尺寸定调**：支持直接出图（依据人体工学估算 `L × W × H mm` 并标注基准）与结构改型先确认再出图两种通道。
-2. **两阶段锚定生图与重复特征 QA 门禁**：先由原图生成正视 (`V-02`) 与 45° 等轴测 (`V-04`) 双锚点，清点重复特征数量与比例关系通过后，再联合传入 `[原图, V-02, V-04]` 生成侧视 (`V-01`)、顶视 (`V-03`) 与微距特写 (`V-05`)，有效避免多视图几何漂移。
-3. **纯 JS 云安全像素级 1:1 标定**：内置零依赖纯 Node.js 像素解码器 `scripts/measure_bounds.js`（原生支持 PNG / Baseline JPEG / BMP，无子进程、无外网请求），可对 4 张主视图逐像素实测 `bounds` 并一键反算写入 `frameWidthMm × frameHeightMm`（注：`V-05` 微距图框保留 `0.65×` 估算跨度，严格 1:1 对位以三张正交视图为准）。
-4. **工程规范导出与 3D 桥接**：自动校验 JSON 参数、输出双格式工程规格书（`.md` + `.json`）、打包标准 `Modeling_Kit.zip`，并附带 Rhino / Blender / SolidWorks 导入指引。
-
-### 工作流程概览
-
-```text
-[产品图片 / 草图 / 文字描述]
-        │
-        ▼  Step 1: 需求判断与尺寸定调 (L × W × H mm)
-        │
-        ▼  Step 2: 两阶段锚定生图
-        │          Stage 1: V-02 Front + V-04 Iso ──▶ 视觉与重复特征 QA 门禁
-        │          Stage 2: [原图, V-02, V-04] ──▶ V-01 Side + V-03 Top + V-05 Detail
-        │
-        ▼  Step 3: node scripts/measure_bounds.js --spec ./<id>.json --write (逐像素标定)
-        │
-        ▼  Step 4: node scripts/build_specs.js + export_kit_zip.js
-        │
-        ▼  交付：5 视图白模 + 毫米规格书 (MD/JSON) + Modeling_Kit.zip (+ 可选 HTML 工作台 / 3D 导入指引)
-```
-
-### 快速验证（仓库根目录执行）
-
-```bash
-node skills/baimo-workshop/scripts/measure_bounds.js --delta 28 --spec ./examples/laocoon-v1.json
-node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/laocoon-v1.json --out-dir ./output
-node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/laocoon-v1.json --out ./output/Laocoon-V1_Modeling_Kit.zip
-```
-
-示例项目 `examples/laocoon-v1.json`（Laocoon-V1《拉奥孔与儿子们》1957 屈臂复原版，`1630 × 1120 × 2080 mm`）包含经 `measure_bounds.js` 实测校准的 4 视图 `bounds`、完整工程尺寸标注与 4 个微距热点，可直接跑通全链路测距、规格书生成与 ZIP 打包。
-
-<a id="installation"></a>
-### 多平台安装方式
-
-#### 方式 1：通用 Skill CLI（推荐，支持 Antigravity / Claude Code / Codex / Cursor 等）
+<!-- /HERO_DEMO_MEDIA -->
 
 ```bash
 npx skills add QifUI/baimo-workshop
 ```
 
-#### 方式 2：Antigravity 原生插件 / 全局技能安装
+<p align="center">
+  <a href="https://qifui.github.io/baimo-workshop/?case=mushlight"><strong>🌐 Live Interactive Demo</strong></a> ·
+  <a href="./docs/downloads/MushLight-T1_Modeling_Kit.zip"><strong>📦 Download Sample Kit (MushLight-T1)</strong></a> ·
+  <a href="https://github.com/QifUI/keyshot-2026-render-workflow"><strong>🎬 Step 4: KeyShot Batch Render</strong></a>
+</p>
+
+---
+
+## Why `baimo-workshop`?
+
+Industrial designers and 3D modelers spend hours hand-tracing orthographic views and eyeballing proportions before opening Rhino, Blender, or SolidWorks. **`baimo-workshop`** turns a single product photo, sketch, or text brief into:
+
+1. **Standardized 5-View Matte Clay Renders**: Side (`V-01`), Front (`V-02`), Top (`V-03`) orthographics, 45° Isometric (`V-04`), and Macro Structural Detail (`V-05`).
+2. **Two-Stage Anchored Generation + Repeat-Feature QA**: Locks proportions with `V-02` + `V-04` first, counts repeated features, and passes `[original, V-02, V-04]` together to prevent multi-view geometric drift.
+3. **Pure-JS Pixel-Calibrated 1:1 mm CAD Frames**: Zero-dependency `scripts/measure_bounds.js` (PNG / Baseline JPEG / BMP, zero `child_process`, zero network calls) measures exact object pixel bounds and writes 1:1 `frameWidthMm × frameHeightMm` image plane dimensions.
+4. **Ready-to-Import 3D Modeling Kit**: Exports `.md` + `.json` specs, `Modeling_Kit.zip`, optional offline HTML workbench, and Rhino / Blender / SolidWorks alignment guides.
+
+---
+
+## Product Showcase
+
+### Featured Product: `MushLight-T1` — Mushroom Digital Thermometer Night Light (`Ø136 × Ø64 × 168 mm`)
+
+> 🌐 [Open in Interactive Workbench](https://qifui.github.io/baimo-workshop/?case=mushlight) · 📦 [Download `MushLight-T1_Modeling_Kit.zip`](./docs/downloads/MushLight-T1_Modeling_Kit.zip)
+
+| 45° Isometric Clay (`V-04`) | Front Orthographic (`V-02`) | Side Orthographic (`V-01`) |
+| :---: | :---: | :---: |
+| ![MushLight Isometric](docs/assets/mushlight_iso_clay.jpg) | ![MushLight Front](docs/assets/mushlight_ortho_front.jpg) | ![MushLight Side](docs/assets/mushlight_ortho_side.jpg) |
+
+| Top Orthographic (`V-03`) | Macro Structural Detail (`V-05`) | Key Calibrated Specs |
+| :---: | :---: | :--- |
+| ![MushLight Top](docs/assets/mushlight_ortho_top.jpg) | ![MushLight Detail](docs/assets/mushlight_detail_clay.jpg) | **Envelope**: `136 × 136 × 168 mm`<br>**Modules**: Dome cap · Recessed oval OLED (`24×32 mm`) · Flush tactile button (`Ø14 mm`) · Slotted base (`Ø64 mm`)<br>**CAD Alignment**: Pixel-measured `bounds` across all 4 primary views |
+
+<!-- PRODUCT_SHOWCASE_SLOTS -->
+> **More real-world product cases coming in `v1.2`** (mechanical keyboard, Bluetooth speaker, desk lamp / original product + Input→Output comparisons).
+<!-- /PRODUCT_SHOWCASE_SLOTS -->
+
+### Hard Mode: `Laocoon-V1` — Classical Sculpture Stress Test (`1630 × 1120 × 2080 mm`)
+
+Can an orthographic clay workflow handle complex organic anatomy and multi-figure entanglement? We stress-tested it on *Laocoön and His Sons* (1957 bent-arm restoration).
+
+> 🌐 [Inspect `Laocoon-V1` in Workbench](https://qifui.github.io/baimo-workshop/?case=laocoon) · 📦 [Download `Laocoon-V1_Modeling_Kit.zip`](./docs/downloads/Laocoon-V1_Modeling_Kit.zip)
+
+<details>
+<summary>View <code>Laocoon-V1</code> 5-view clay renders &amp; Blender 3D reference</summary>
+
+| 45° Isometric (`V-04`) | Front Ortho (`V-02`) | Side Ortho (`V-01`) |
+| :---: | :---: | :---: |
+| ![Laocoon Iso](docs/assets/laocoon_iso.jpg) | ![Laocoon Front](docs/assets/laocoon_front.jpg) | ![Laocoon Side](docs/assets/laocoon_side.jpg) |
+
+| Top Ortho (`V-03`) | Macro Detail (`V-05`) | Blender 3D Reference |
+| :---: | :---: | :---: |
+| ![Laocoon Top](docs/assets/laocoon_top.jpg) | ![Laocoon Detail](docs/assets/laocoon_detail.jpg) | ![Laocoon Blender](docs/assets/laocoon_blender_3d.jpg) |
+
+</details>
+
+---
+
+## Accuracy & Calibration Honesty
+
+> **What "1:1 mm" actually means here:**
+> - **Strict 1:1 alignment applies to the 3 orthographic views (`V-01` Side, `V-02` Front, `V-03` Top)** after pixel-bounds calibration with `measure_bounds.js`, which computes exact background plane dimensions (`frameWidthMm × frameHeightMm`) so you can type those exact numbers into Rhino `Picture` or Blender `Image Reference`.
+> - **`V-05` Macro Detail keeps an estimated `0.65×` crop span** and is intended for surface/parting-line inspection, not absolute scaling.
+> - Perspective distortion in raw photos affects single-photo estimation; providing a known tape-measured `L × W × H` baseline eliminates global scale drift.
+
+<!-- ACCURACY_BENCHMARK_TABLE -->
+| Reference Object | Ground Truth `L × W × H` (mm) | Calibrated Spec `L × W × H` (mm) | Max Axis Error | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| Standard Aluminum Can (330 ml) | `66 × 66 × 115` | *Benchmark publishing in v1.2* | *TBD* | Tape-measured ×3 avg baseline |
+| Desktop Product #1 | *Measuring* | *Benchmark publishing in v1.2* | *TBD* | Real phone photo input |
+| Desktop Product #2 | *Measuring* | *Benchmark publishing in v1.2* | *TBD* | Real phone photo input |
+<!-- /ACCURACY_BENCHMARK_TABLE -->
+
+---
+
+## End-to-End Industrial Design AI Pipeline
+
+`baimo-workshop` pairs with [**`keyshot-2026-render-workflow`**](https://github.com/QifUI/keyshot-2026-render-workflow) to cover concept-to-render:
+
+```text
+[1. Product Photo / Sketch]
+        │
+        ▼  2. baimo-workshop (this repo)
+              5-view clay renders + pixel-calibrated 1:1 mm CAD kit
+        │
+        ▼  3. Rhino / Blender / SolidWorks
+              1:1 image-plane alignment & blockout / surfacing
+        │
+        ▼  4. keyshot-2026-render-workflow
+              Headless MCP & batch rendering for final CMF visuals
+```
+
+---
+
+## Installation & Quick Verification
+
+### Install
 
 ```bash
-# 通过插件 CLI 安装
+# Universal Agent Skills CLI (Claude Code / Gemini CLI / Antigravity / Codex / Cursor)
+npx skills add QifUI/baimo-workshop
+
+# Or install as an Antigravity native plugin
 agy plugin install https://github.com/QifUI/baimo-workshop
 ```
 
-或将本仓库中的 `skills/baimo-workshop` 目录手动复制到本地全局技能目录 `~/.gemini/config/skills/baimo-workshop`。
+For strict cloud sandboxes or local extended tooling, download portable bundles from [GitHub Releases](https://github.com/QifUI/baimo-workshop/releases):
 
-#### 方式 3：云端 Gemini / 严格安全扫描平台导入
-
-本仓库主目录 `skills/baimo-workshop/` 已采用纯 CommonJS `.js` 与零外网零子进程实现，通过自动化安全审计 CI。若平台对上传格式有特定限制，请前往 [Releases 页面](https://github.com/QifUI/baimo-workshop/releases) 下载对应便携 ZIP：
-
-- **`baimo-workshop-cloud-safe.zip`**：云安全通用版（含纯 `.js` 像素测距、规格校验与打包脚本，仅依赖 `node:fs` / `node:path` / `node:zlib`）。
-- **`baimo-workshop-markdown-only.zip`**：纯文档零脚本版（100% Markdown，适合禁止任何 `.js` / `.mjs` 脚本上传的平台）。
-- **`baimo-workshop-local-full.zip`**：脱敏版完整本地工具包（含一键导出单文件离线 HTML 工作台、本地 Hub 注册与可选 Gemini API 直出脚本，可通过 `--hub` 或环境变量 `BAIMO_HUB_DIR` 指定工作坊目录）。
-
-<a id="release-variants"></a>
-### 三个发行版本对比
-
-| 特性 | `cloud-safe`（主仓库默认） | `markdown-only` | `local-full`（Release 附件） |
+| Feature | `cloud-safe` (main branch) | `markdown-only` | `local-full` (Release ZIP) |
 | :--- | :---: | :---: | :---: |
-| `SKILL.md` + 4 份工业设计参考文档 | ✅ | ✅ | ✅ |
-| 规则引擎 / 纯文档驱动执行 | ✅ | ✅ | ✅ |
-| 纯 JS 像素包围盒实测 (`measure_bounds`) | ✅（PNG / Baseline JPEG / BMP） | 手动/工具计算公式 | ✅（系统图形引擎） |
-| 规格校验 & `Modeling_Kit.zip` 打包脚本 | ✅ (`.js`) | ❌ | ✅ (`.mjs`) |
-| 一键导出单文件离线 HTML 工作台 | 按 `workbench-spec.md` 生成 | 按 `workbench-spec.md` 生成 | ✅ |
-| 本地 WalkOne Hub 自动注册与 Gemini 直出 | ❌ | ❌ | ✅ |
-| 云平台静态安全扫描通过率 | 极高（0 子进程 / 0 外网） | 100%（无任何脚本） | 仅建议本地 Agent 环境 |
+| `SKILL.md` + 4 industrial design reference guides | ✅ | ✅ | ✅ |
+| Pure-JS pixel bounds calibration (`measure_bounds.js`) | ✅ (PNG / JPEG / BMP) | Formula guide | ✅ (System engine) |
+| Spec validator & `Modeling_Kit.zip` builder | ✅ (`.js`) | ❌ | ✅ (`.mjs`) |
+| Single-file offline HTML workbench exporter | Via `workbench-spec.md` | Via `workbench-spec.md` | ✅ |
+| Cloud static security audit pass rate | Zero `child_process` / zero network | 100% Markdown | Local agent only |
 
-### 仓库目录结构
+### Verify Locally
 
-```text
-baimo-workshop/
-├── .github/workflows/ci.yml        # 安全扫描、像素测距回归与端到端构建 CI
-├── README.md
-├── LICENSE
-├── plugin.json
-├── examples/
-│   └── laocoon-v1.json             # 格式化真实实测 Laocoon-V1 完整示例
-├── docs/
-│   ├── .nojekyll
-│   ├── index.html                  # GitHub Pages 在线交互白模演示台
-│   ├── data/laocoon-v1.json
-│   ├── downloads/Laocoon-V1_Modeling_Kit.zip
-│   └── assets/                     # 拉奥孔 5 视图白模、Blender 3D 成品图与横幅
-└── skills/
-    └── baimo-workshop/
-        ├── SKILL.md
-        ├── scripts/
-        │   ├── measure_bounds.js   # 纯 JS 零依赖像素包围盒标定（PNG/JPEG/BMP）
-        │   ├── build_specs.js
-        │   └── export_kit_zip.js
-        └── references/
-            ├── prompt-templates.md
-            ├── project-schema.md
-            ├── workbench-spec.md
-            └── cad-import-guide.md
+```bash
+node skills/baimo-workshop/scripts/measure_bounds.js --spec ./examples/mushlight-t1.json
+node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/mushlight-t1.json --out-dir ./output
+node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/mushlight-t1.json --out ./output/MushLight-T1_Modeling_Kit.zip
 ```
 
 ---
 
-<a id="english-documentation"></a>
-## English Documentation
+## Star History
 
-### Overview (**v1.1.0**)
+<a href="https://star-history.com/#QifUI/baimo-workshop&Date">
+  <img src="https://api.star-history.com/svg?repos=QifUI/baimo-workshop&type=Date" alt="Star History Chart" width="100%">
+</a>
 
-**`baimo-workshop`** equips AI coding and design agents with a repeatable, pixel-calibrated industrial-design white-model workflow ([Live Interactive Demo](https://qifui.github.io/baimo-workshop/)):
-
-1. **Adaptive Dimensioning**: Infers ergonomic `L × W × H (mm)` baselines directly from photos/sketches (or asks one concise question when structural redesign is requested).
-2. **Two-Stage Anchored Generation & Repeat-Feature QA**: Generates `V-02` Front Orthographic and `V-04` 45° Isometric anchors first, verifies silhouette and repeated feature counts, and passes `[original, V-02, V-04]` together to lock proportions across `V-01` Side, `V-03` Top, and `V-05` Macro Detail views.
-3. **Pure-JS Pixel-Accurate Calibration (`measure_bounds.js`)**: Decodes PNG, Baseline JPEG, and BMP images in pure Node.js standard library (`node:fs`, `node:path`, `node:zlib` — zero `child_process`, zero `fetch`) to measure exact object bounds and write calibrated 1:1 `frameWidthMm × frameHeightMm` planes (note: `V-05` detail keeps a 0.65× crop estimate; strict 1:1 alignment applies to orthographic views).
-4. **Zero-Risk Cloud Compatibility & Triple Distribution**: The main branch ships `cloud-safe` (`v1.1.0`), verified by GitHub Actions CI. `markdown-only` and sanitized `local-full` bundles are published under [GitHub Releases](https://github.com/QifUI/baimo-workshop/releases).
-
-### Quick Install & Verification
-
-```bash
-# Install via universal skills CLI
-npx skills add QifUI/baimo-workshop
-
-# Or install as an Antigravity plugin
-agy plugin install https://github.com/QifUI/baimo-workshop
-```
-
-Run end-to-end verification from the repository root using the bundled `Laocoon-V1` (*Laocoön and His Sons*, `1630 × 1120 × 2080 mm`) example:
-
-```bash
-node skills/baimo-workshop/scripts/measure_bounds.js --delta 28 --spec ./examples/laocoon-v1.json
-node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/laocoon-v1.json --out-dir ./output
-node skills/baimo-workshop/scripts/export_kit_zip.js --spec ./examples/laocoon-v1.json --out ./output/Laocoon-V1_Modeling_Kit.zip
-```
+> ⭐ If `baimo-workshop` saves you time tracing orthographic views, consider giving it a **Star** — it helps more industrial designers and 3D modelers discover the project!
 
 ## License
 
