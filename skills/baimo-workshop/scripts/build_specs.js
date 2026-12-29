@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const WHITE_MODEL_VIEW_IDS = ['side', 'front', 'top', 'iso', 'detail'];
+const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.bmp'];
 
 function parseArgs(argv) {
   const opts = { spec: '', outDir: '.' };
@@ -62,10 +63,14 @@ function validateAndCalibrateProject(project) {
   return project;
 }
 
+function getImageExtension(src) {
+  const ext = path.extname(String(src || '')).toLowerCase();
+  return IMAGE_EXTENSIONS.includes(ext) && ext !== '.jpeg' ? ext.slice(1) : 'jpg';
+}
+
 function getSingleViewFilenames(project) {
   const prefix = project.meta.code.replace(/-/g, '_');
-  const getExt = (id) =>
-    path.extname(String(project.views[id].src || '')).toLowerCase() === '.png' ? 'png' : 'jpg';
+  const getExt = (id) => getImageExtension(project.views[id].src);
   return {
     side: `01_${prefix}_side_ortho.${getExt('side')}`,
     front: `02_${prefix}_front_ortho.${getExt('front')}`,
@@ -232,6 +237,8 @@ if (require.main === module) {
 
 module.exports = {
   WHITE_MODEL_VIEW_IDS,
+  IMAGE_EXTENSIONS,
+  getImageExtension,
   validateAndCalibrateProject,
   getSingleViewFilenames,
   buildSpecJsonPayload,

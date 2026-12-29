@@ -5,6 +5,8 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 const {
   WHITE_MODEL_VIEW_IDS,
+  IMAGE_EXTENSIONS,
+  getImageExtension,
   validateAndCalibrateProject,
   getSingleViewFilenames,
   buildSpecJsonPayload,
@@ -131,7 +133,7 @@ function resolveImageFile(srcValue, specDir, imagesDir, projectId, viewId) {
     }
   }
   if (imagesDir) {
-    for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) {
+    for (const ext of IMAGE_EXTENSIONS) {
       candidates.push(path.join(imagesDir, `${projectId}_${viewId}${ext}`));
       candidates.push(path.join(imagesDir, `${viewId}${ext}`));
     }
@@ -154,6 +156,15 @@ function main() {
   const specDir = path.dirname(resolvedSpec);
   const imagesDir = opts.imagesDir ? path.resolve(opts.imagesDir) : '';
   const project = validateAndCalibrateProject(JSON.parse(fs.readFileSync(resolvedSpec, 'utf8')));
+
+  // Resolve fallbacks before naming the files in both specs and the archive.
+  for (const id of WHITE_MODEL_VIEW_IDS) {
+    const view = project.views[id];
+    const abs = resolveImageFile(view.src, specDir, imagesDir, project.id, id);
+    if (!abs) throw new Error(`Missing image file for view "${id}": ${view.src}`);
+    view.src = abs;
+  }
+
   const filenames = getSingleViewFilenames(project);
   const rootName = `${project.meta.code}_WhiteModel_Modeling_Kit`;
 
@@ -169,13 +180,9 @@ function main() {
   ];
 
   for (const id of WHITE_MODEL_VIEW_IDS) {
-    const abs = resolveImageFile(project.views[id].src, specDir, imagesDir, project.id, id);
-    if (!abs) {
-      throw new Error(`Missing image file for view "${id}": ${project.views[id].src}`);
-    }
     entries.push({
       name: `${rootName}/white_models/${filenames[id]}`,
-      data: fs.readFileSync(abs),
+      data: fs.readFileSync(project.views[id].src),
     });
   }
 
@@ -186,7 +193,7 @@ function main() {
     origAbs = resolveImageFile(project.originalImagePath, specDir, imagesDir, project.id, 'original');
   }
   if (origAbs) {
-    const ext = path.extname(origAbs).toLowerCase() === '.png' ? 'png' : 'jpg';
+    const ext = getImageExtension(origAbs);
     const origName = `00_${project.meta.code.replace(/-/g, '_')}_original_ref.${ext}`;
     entries.push({
       name: `${rootName}/white_models/${origName}`,
