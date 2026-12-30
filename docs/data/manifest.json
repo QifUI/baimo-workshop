@@ -1,0 +1,23 @@
+{
+  "defaultCase": "mushlight",
+  "cases": [
+    {
+      "id": "mushlight",
+      "code": "MushLight-T1",
+      "label": "MushLight-T1 蘑菇小夜灯",
+      "enLabel": "MushLight-T1 Mushroom Night Light",
+      "tag": "Product",
+      "dataUrl": "./data/mushlight-t1.json",
+      "kitUrl": "./downloads/MushLight-T1_Modeling_Kit.zip"
+    },
+    {
+      "id": "laocoon",
+      "code": "Laocoon-V1",
+      "label": "Laocoon-V1 拉奥孔群雕",
+      "enLabel": "Laocoon-V1 Classical Sculpture",
+      "tag": "Hard Mode",
+      "dataUrl": "./data/laocoon-v1.json",
+      "kitUrl": "./downloads/Laocoon-V1_Modeling_Kit.zip"
+    }
+  ]
+}

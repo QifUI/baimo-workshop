@@ -1,0 +1,564 @@
+{
+  "_exampleNote": "MushLight-T1 蘑菇灯完整实测示例（136 × 136 × 168 mm）。4 张主视图的 bounds 已由 skills/baimo-workshop/scripts/measure_bounds.js 逐像素实测校准并反算 1:1 CAD 图框尺寸（detail 局部特写保留 0.65× 估算图框）。仓库根目录可执行：node skills/baimo-workshop/scripts/measure_bounds.js --spec ./examples/mushlight-t1.json && node skills/baimo-workshop/scripts/build_specs.js --spec ./examples/mushlight-t1.json --out-dir ./output",
+  "id": "mushlight",
+  "shortLabel": "蘑菇小夜灯",
+  "subtitle": "蘑菇数显温度小夜灯 · 纯净抠图去暖光 · 哑光陶瓷白高端三视图白模",
+  "materialFootnote": "材质规范：哑光陶瓷白伞盖与灯柄 · 冷灰伞斑与底环 · 深灰内嵌椭圆数显视窗 · 纯净无字白模",
+  "blueprintSummary": {
+    "dimensions": "Ø136 × Ø64 × 168 mm",
+    "modules": "穹顶伞盖 · 椭圆数显 · 物理圆键 · 限位底座",
+    "cmf": "哑光陶瓷白 + 冷灰嵌件 + 深灰镜片"
+  },
+  "detailPanelSubtitle": "V-05 · 结构与分模解析",
+  "detailPanelTitle": "数显视窗、圆键与限位底座",
+  "detailPanelDescription": "供 Rhino / Blender / SolidWorks 曲面细化参考，清晰呈现内嵌椭圆视窗倒角、齐平圆键 0.6mm 分模槽、下部 1.2mm 环形缝与限位槽底座结构。",
+  "meta": {
+    "code": "MushLight-T1",
+    "name": "蘑菇数显温度小夜灯",
+    "enName": "Mushroom Digital Thermometer Night Light",
+    "lengthMm": 136,
+    "widthMm": 136,
+    "bodyHeightMm": 114,
+    "totalHeightMm": 168
+  },
+  "coordinateOriginNote": {
+    "xAxis": "伞盖中心对称轴为 `X = 0`（外径 `-68 → +68 mm`，总跨度 `136 mm`）",
+    "yAxis": "整机左右对称中轴面 `CL` 为 `Y = 0`（外径 `-68 → +68 mm`，总跨度 `136 mm`）",
+    "zAxis": "喇叭底座平地底面为 `Z = 0 mm`（向上为 `+Z`，伞盖下缘 `114 mm`，伞顶 `168 mm`）"
+  },
+  "datumPlanes": [
+    {
+      "zLabel": "Z = 0 mm",
+      "description": "喇叭形防滑底座平地接触基准面"
+    },
+    {
+      "zLabel": "Z = 24 mm",
+      "description": "限位槽圆柱连接颈中心截面（Ø28 mm）"
+    },
+    {
+      "zLabel": "Z = 48 mm",
+      "description": "圆形物理按键中心高度（Ø14 mm）"
+    },
+    {
+      "zLabel": "Z = 78 mm",
+      "description": "跑道椭圆数显视窗中心高度（24×32 mm）"
+    },
+    {
+      "zLabel": "Z = 114 mm",
+      "description": "蘑菇伞盖内凹环形柔光扩散底面"
+    },
+    {
+      "zLabel": "Z = 168 mm",
+      "description": "伞盖穹顶最高点（顶冠冷灰嵌斑中心）"
+    }
+  ],
+  "datumJsonPlanes": {
+    "groundPlaneZ": 0,
+    "slottedNeckCenterZ": 24,
+    "tactileButtonCenterZ": 48,
+    "displayWindowCenterZ": 78,
+    "capUndersideRimZ": 114,
+    "capApexZ": 168
+  },
+  "views": {
+    "side": {
+      "id": "side",
+      "code": "V-01",
+      "title": "侧视主视图",
+      "enTitle": "Side Orthographic Elevation",
+      "projectionNote": "第一角投影 · 严格 90° 右侧正交 · 呈现伞盖弧线、灯柄侧廓与颈部限位槽",
+      "src": "./assets/mushlight_ortho_side.jpg",
+      "frameWidthMm": 280,
+      "frameHeightMm": 196,
+      "deviceSpanXMm": 136,
+      "deviceSpanYMm": 168,
+      "bounds": {
+        "left": 25.8,
+        "right": 74.3,
+        "top": 7.6,
+        "bottom": 93.5
+      },
+      "axisX": "X",
+      "axisY": "Z",
+      "dimensions": [
+        {
+          "id": "mush-side-cap-dia",
+          "orientation": "horizontal",
+          "x1": 25.8,
+          "y1": 3.6,
+          "x2": 74.2,
+          "y2": 3.6,
+          "extFrom1": [
+            25.8,
+            29
+          ],
+          "extFrom2": [
+            74.2,
+            29
+          ],
+          "label": "伞盖外径 Ø136 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "mush-side-total-height",
+          "orientation": "vertical",
+          "x1": 84.5,
+          "y1": 7.6,
+          "x2": 84.5,
+          "y2": 93.4,
+          "extFrom1": [
+            50,
+            7.6
+          ],
+          "extFrom2": [
+            59.8,
+            93.4
+          ],
+          "label": "整机总高 168 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "mush-side-cap-height",
+          "orientation": "vertical",
+          "x1": 14.5,
+          "y1": 7.6,
+          "x2": 14.5,
+          "y2": 34.5,
+          "extFrom1": [
+            50,
+            7.6
+          ],
+          "extFrom2": [
+            27,
+            34.5
+          ],
+          "label": "伞盖高 54 mm",
+          "accent": "neutral"
+        },
+        {
+          "id": "mush-side-base-dia",
+          "orientation": "horizontal",
+          "x1": 40.2,
+          "y1": 96.8,
+          "x2": 59.8,
+          "y2": 96.8,
+          "extFrom1": [
+            40.2,
+            93.4
+          ],
+          "extFrom2": [
+            59.8,
+            93.4
+          ],
+          "label": "喇叭底座 Ø64 mm",
+          "accent": "wheel"
+        }
+      ]
+    },
+    "front": {
+      "id": "front",
+      "code": "V-02",
+      "title": "正视端视图",
+      "enTitle": "Front Orthographic Elevation",
+      "projectionNote": "第一角投影 · 严格 90° 正视对称 · 椭圆数显窗、指示孔、圆键与底座对称轴",
+      "src": "./assets/mushlight_ortho_front.jpg",
+      "frameWidthMm": 280,
+      "frameHeightMm": 196,
+      "deviceSpanXMm": 136,
+      "deviceSpanYMm": 168,
+      "bounds": {
+        "left": 25.8,
+        "right": 74.3,
+        "top": 7.6,
+        "bottom": 93.5
+      },
+      "axisX": "Y",
+      "axisY": "Z",
+      "dimensions": [
+        {
+          "id": "mush-front-cap-dia",
+          "orientation": "horizontal",
+          "x1": 25.8,
+          "y1": 3.6,
+          "x2": 74.2,
+          "y2": 3.6,
+          "extFrom1": [
+            25.8,
+            29
+          ],
+          "extFrom2": [
+            74.2,
+            29
+          ],
+          "label": "伞盖外径 Ø136 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "mush-front-stem-dia",
+          "orientation": "horizontal",
+          "x1": 41.2,
+          "y1": 63,
+          "x2": 58.8,
+          "y2": 63,
+          "extFrom1": [
+            41.2,
+            63
+          ],
+          "extFrom2": [
+            58.8,
+            63
+          ],
+          "label": "灯柄主体 Ø56 mm",
+          "accent": "wheel"
+        },
+        {
+          "id": "mush-front-base-dia",
+          "orientation": "horizontal",
+          "x1": 40.2,
+          "y1": 96.8,
+          "x2": 59.8,
+          "y2": 96.8,
+          "extFrom1": [
+            40.2,
+            93.4
+          ],
+          "extFrom2": [
+            59.8,
+            93.4
+          ],
+          "label": "底座 Ø64 mm",
+          "accent": "neutral"
+        },
+        {
+          "id": "mush-front-total-height",
+          "orientation": "vertical",
+          "x1": 15.5,
+          "y1": 7.6,
+          "x2": 15.5,
+          "y2": 93.4,
+          "extFrom1": [
+            50,
+            7.6
+          ],
+          "extFrom2": [
+            40.2,
+            93.4
+          ],
+          "label": "总高 168 mm",
+          "accent": "primary"
+        }
+      ]
+    },
+    "top": {
+      "id": "top",
+      "code": "V-03",
+      "title": "俯视顶视图",
+      "enTitle": "Top Orthographic Plan",
+      "projectionNote": "第一角投影 · 严格 90° 俯视平面 · 呈现正圆伞盖轮廓与对称冷灰圆斑分布",
+      "src": "./assets/mushlight_ortho_top.jpg",
+      "frameWidthMm": 229,
+      "frameHeightMm": 170,
+      "deviceSpanXMm": 136,
+      "deviceSpanYMm": 136,
+      "bounds": {
+        "left": 20.3,
+        "right": 79.8,
+        "top": 10.5,
+        "bottom": 90.3
+      },
+      "axisX": "X",
+      "axisY": "Y",
+      "dimensions": [
+        {
+          "id": "mush-top-dia-x",
+          "orientation": "horizontal",
+          "x1": 20.2,
+          "y1": 95.2,
+          "x2": 79.7,
+          "y2": 95.2,
+          "extFrom1": [
+            20.2,
+            50
+          ],
+          "extFrom2": [
+            79.7,
+            50
+          ],
+          "label": "伞盖正圆外径 Ø136 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "mush-top-dia-y",
+          "orientation": "vertical",
+          "x1": 11.5,
+          "y1": 9.8,
+          "x2": 11.5,
+          "y2": 90.2,
+          "extFrom1": [
+            50,
+            9.8
+          ],
+          "extFrom2": [
+            50,
+            90.2
+          ],
+          "label": "对称跨度 Ø136 mm",
+          "accent": "primary"
+        },
+        {
+          "id": "mush-top-crown",
+          "orientation": "horizontal",
+          "x1": 41.5,
+          "y1": 50,
+          "x2": 58.5,
+          "y2": 50,
+          "label": "顶冠嵌斑 Ø38 mm",
+          "accent": "wheel"
+        }
+      ]
+    },
+    "iso": {
+      "id": "iso",
+      "code": "V-04",
+      "title": "3/4 等轴测白模",
+      "enTitle": "Isometric Clay Render",
+      "projectionNote": "去除背景桌面与暖光干扰 · 哑光陶瓷白加冷灰嵌斑与深灰视窗体量对照",
+      "src": "./assets/mushlight_iso_clay.jpg",
+      "frameWidthMm": 205,
+      "frameHeightMm": 195,
+      "deviceSpanXMm": 136,
+      "deviceSpanYMm": 168,
+      "bounds": {
+        "left": 7,
+        "right": 73.4,
+        "top": 7.6,
+        "bottom": 93.9
+      },
+      "axisX": "X",
+      "axisY": "Z",
+      "dimensions": []
+    },
+    "detail": {
+      "id": "detail",
+      "code": "V-05",
+      "title": "数显视窗、圆键与底座特写",
+      "enTitle": "Enlarged Display & Joint Detail",
+      "projectionNote": "局部曲面与分模特写 · 椭圆视窗倒角、物理圆键分模槽与限位底座颈部",
+      "src": "./assets/mushlight_detail_clay.jpg",
+      "frameWidthMm": 150,
+      "frameHeightMm": 112,
+      "deviceSpanXMm": 150,
+      "deviceSpanYMm": 112,
+      "bounds": {
+        "left": 0,
+        "right": 100,
+        "top": 0,
+        "bottom": 100
+      },
+      "axisX": "X",
+      "axisY": "Z",
+      "dimensions": []
+    }
+  },
+  "specs": [
+    {
+      "id": "cutout",
+      "label": "主体抠图与净化",
+      "original": "室内木桌+暖光晕",
+      "upgraded": "纯净棚拍无字白模",
+      "unit": "",
+      "changed": true,
+      "note": "彻底移除木质桌面、暖黄漫射光晕与背景虚化，仅保留纯净可测绘三维几何形体"
+    },
+    {
+      "id": "theme",
+      "label": "工业设计主题",
+      "original": "红漆伞盖+米白灯身",
+      "upgraded": "哑光陶瓷白+冷灰嵌件",
+      "unit": "",
+      "changed": true,
+      "note": "统一为高精度工业设计白模体系：陶瓷白主体壳体、冷灰伞斑与深灰光学镜片"
+    },
+    {
+      "id": "display",
+      "label": "数显视窗与交互",
+      "original": "36.5°C 发光数字+绿灯",
+      "upgraded": "深灰内嵌跑道视窗",
+      "unit": "",
+      "changed": true,
+      "note": "熄灭 LED 发光字符并转为哑光深灰镜片，清晰展现椭圆倒角与指示孔、物理圆键分模线"
+    },
+    {
+      "id": "pedestal",
+      "label": "底座连接结构",
+      "original": "暖光遮挡底座缝隙",
+      "upgraded": "双侧限位槽+喇叭底座",
+      "unit": "",
+      "changed": true,
+      "note": "完整还原灯柄底部分模缝、Ø28mm 阶梯限位连接颈与 Ø64mm 喇叭形平底底座"
+    },
+    {
+      "id": "cap-dia",
+      "label": "伞盖最大外径",
+      "original": "~136",
+      "upgraded": "Ø136",
+      "unit": "mm",
+      "note": "正圆旋转对称蘑菇穹顶外轮廓，带内凹环形柔光扩散底唇"
+    },
+    {
+      "id": "total-height",
+      "label": "整机总高度",
+      "original": "~168",
+      "upgraded": "168",
+      "unit": "mm",
+      "note": "底座平地面 Z=0 至蘑菇伞盖穹顶最高点垂直总高"
+    },
+    {
+      "id": "cap-height",
+      "label": "伞盖穹顶高度",
+      "original": "~54",
+      "upgraded": "54",
+      "unit": "mm",
+      "note": "伞盖下缘扩散唇至伞顶冠面垂直跨度（Z = 114 → 168 mm）"
+    },
+    {
+      "id": "stem-dia",
+      "label": "主体柄身直径",
+      "original": "~56",
+      "upgraded": "Ø48–56",
+      "unit": "mm",
+      "note": "上部微收颈 Ø48mm、中下部饱满握持段 Ø56mm 的 G2 旋转曲面"
+    },
+    {
+      "id": "window-size",
+      "label": "椭圆数显视窗",
+      "original": "24×32",
+      "upgraded": "24 × 32",
+      "unit": "mm",
+      "note": "跑道形垂直椭圆嵌窗，四周带 C0.8mm 微倒角与内凹安装台"
+    },
+    {
+      "id": "base-dia",
+      "label": "喇叭底座直径",
+      "original": "~64",
+      "upgraded": "Ø64",
+      "unit": "mm",
+      "note": "钟形外扩稳态底座，底部配冷灰防滑垫环以保证放置稳定性"
+    }
+  ],
+  "detailHotspots": [
+    {
+      "id": "oled-window",
+      "x": 46,
+      "y": 39,
+      "title": "内嵌跑道椭圆数显视窗",
+      "spec": "24×32 mm 垂直跑道窗 · 0.8 mm 装配倒角 · 深灰哑光镜片",
+      "modelingTip": "以正面投影草图拉伸切出内凹窗槽（深 1.8 mm），镜片采用双曲面与灯柄外弧共面贴合，保留 0.3 mm 工艺避让缝。"
+    },
+    {
+      "id": "button-indicator",
+      "x": 45,
+      "y": 60,
+      "title": "状态指示孔与齐平圆形按键",
+      "spec": "Ø4 mm 导光孔 · Ø14 mm 齐平圆键 · 0.6 mm 环形分模槽",
+      "modelingTip": "在灯柄正面轴线上阵列两处圆孔特征：上方 Ø4 mm 导光柱嵌件，下方 Ø14 mm 圆键与弧面保持切向齐平并切出 0.6 mm 环形沟槽。"
+    },
+    {
+      "id": "lower-seam",
+      "x": 52,
+      "y": 71,
+      "title": "灯柄下部环形工艺分模缝",
+      "spec": "1.2 mm 宽 × 0.8 mm 深 U 型环形缝 · R8 mm 收底倒角",
+      "modelingTip": "沿 Z = 36 mm 水平截面做环形扫掠切除（Pipe/Sweep），清晰划分上部主壳体与底盖装配边界。"
+    },
+    {
+      "id": "neck-pedestal",
+      "x": 50,
+      "y": 81,
+      "title": "限位槽连接颈与喇叭底座",
+      "spec": "Ø28 mm 圆柱颈 · 双侧 2.5 mm 限位竖槽 · Ø64 mm 喇叭底",
+      "modelingTip": "底座与连接颈通过旋转成型（Revolve）一次构造，在左右对称平面切出 2.5 mm 宽限位竖槽，底部加 R4 mm 柔滑收边。"
+    }
+  ],
+  "changeSummary": [
+    {
+      "index": "01",
+      "title": "剥离实景暖光 · 纯净几何白模提取",
+      "detail": "从原实拍图中完整剥离室内木桌背景、暖黄漫射光晕与 36.5°C 发光字符，专注产品曲面比例与分模细节。"
+    },
+    {
+      "index": "02",
+      "title": "统一陶瓷白 + 冷灰 + 深灰白模语言",
+      "detail": "将红漆伞盖与发光数显统一重塑为哑光陶瓷白壳体、冷灰伞斑/底唇与深灰亚克力视窗的高端 CAD 白模质感。"
+    },
+    {
+      "index": "03",
+      "title": "精准还原数显窗、圆键与限位底座结构",
+      "detail": "1:1 保留跑道椭圆数显窗、指示孔、齐平圆键、下部环形分模缝、双侧限位槽圆柱颈与钟形喇叭底座。"
+    },
+    {
+      "index": "04",
+      "title": "严格 90° 第一角正交三视图对齐",
+      "detail": "侧视主视图与正视端视图垂直高度完全对齐（Z=0 地面与伞顶 168 mm 像素同步），可直接导入 Rhino/Blender 描边建模。"
+    }
+  ],
+  "assemblyTreeLines": [
+    "MushLight_T1_Master_Assembly",
+    "├── 01_Mushroom_Dome_Cap         # 哑光陶瓷白旋转曲面伞盖与冷灰嵌件总成",
+    "│   ├── 01A_Outer_Dome_Shell     # Ø136mm G2 连续穹顶外壳（wall 2.2mm）",
+    "│   ├── 01B_Inlay_Spots_5x       # 顶冠 Ø38mm + 四向对称圆斑嵌件（冷灰）",
+    "│   └── 01C_Diffuser_Bottom_Lip  # Z=114mm 内凹环形柔光扩散底唇",
+    "├── 02_Tapered_Stem_Housing      # 上窄下宽流线灯柄主壳体与下底盖",
+    "│   ├── 02A_Upper_Stem_Body      # Ø48–Ø56mm 旋转收腰主壳体",
+    "│   ├── 02B_Display_Lens_Oval    # 24×32mm 内嵌跑道形深灰数显视窗",
+    "│   ├── 02C_LED_Pinhole_Button   # Ø4mm 指示导光孔 + Ø14mm 齐平圆形按键",
+    "│   └── 02D_Lower_End_Cap        # 1.2mm 环形分模缝以下收底装配盖",
+    "└── 03_Slotted_Neck_Pedestal     # 限位槽连接颈与喇叭防滑稳态底座",
+    "    ├── 03A_Slotted_Neck_Joint   # Ø28mm 圆柱颈 + 左右双侧限位竖槽",
+    "    └── 03B_Bell_Pedestal_Base   # Ø64mm 钟形外扩底座（Z=0 平地接触）"
+  ],
+  "cmfRows": [
+    {
+      "group": "伞盖外壳 / 灯柄 / 底座",
+      "material": "哑光陶瓷白 (Matte Ceramic White)",
+      "hex": "#EEF0F4",
+      "metallic": "0.00",
+      "roughness": "0.40–0.46",
+      "note": "洁净柔雾漫射质感，清晰呈现旋转体光影与分模线"
+    },
+    {
+      "group": "伞顶圆斑 / 底部扩散唇",
+      "material": "柔雾冷灰硅胶/PC (Cool Matte Grey)",
+      "hex": "#C2C8D2",
+      "metallic": "0.00",
+      "roughness": "0.52–0.58",
+      "note": "区分伞斑嵌件与柔光扩散区域，保持单色白模克制感"
+    },
+    {
+      "group": "椭圆数显窗 / 指示孔框",
+      "material": "深灰光学哑光镜片 (Dark Graphite)",
+      "hex": "#454C56",
+      "metallic": "0.15",
+      "roughness": "0.32–0.40",
+      "note": "灭屏深灰质感，明确交互窗口边界而不破坏白模统一性"
+    }
+  ],
+  "clayStyle": {
+    "primaryShell": {
+      "name": "Matte Ceramic White",
+      "hex": "#EEF0F4",
+      "roughness": 0.42
+    },
+    "ergonomicPads": {
+      "name": "Cool Matte Light Grey",
+      "hex": "#C2C8D2",
+      "roughness": 0.55
+    },
+    "structuralJoints": {
+      "name": "Dark Matte Graphite",
+      "hex": "#454C56",
+      "metallic": 0.15,
+      "roughness": 0.36
+    }
+  }
+}

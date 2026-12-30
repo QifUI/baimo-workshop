@@ -67,15 +67,45 @@ jobs:
           if (plugin.version !== '1.1.0') {
             throw new Error('Expected plugin.json version 1.1.0, got: ' + plugin.version);
           }
-          JSON.parse(fs.readFileSync('examples/laocoon-v1.json', 'utf8'));
-          JSON.parse(fs.readFileSync('docs/data/laocoon-v1.json', 'utf8'));
-          console.log('AUDIT_OK skillFiles=' + skillFiles.length);
+
+          if (!fs.existsSync('README.zh-CN.md')) {
+            throw new Error('Missing README.zh-CN.md');
+          }
+
+          const manifest = JSON.parse(fs.readFileSync('docs/data/manifest.json', 'utf8'));
+          if (!Array.isArray(manifest.cases) || manifest.cases.length < 2) {
+            throw new Error('Expected at least 2 cases in docs/data/manifest.json');
+          }
+
+          for (const jsonPath of [
+            'examples/mushlight-t1.json',
+            'docs/data/mushlight-t1.json',
+            'examples/laocoon-v1.json',
+            'docs/data/laocoon-v1.json',
+          ]) {
+            JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+          }
+          console.log('AUDIT_OK skillFiles=' + skillFiles.length + ' cases=' + manifest.cases.length);
           EOF
 
       - name: Pure-JS Pixel Calibration Regression
         run: |
           node - <<'EOF'
           const { execFileSync } = require('node:child_process');
+          const mushOut = execFileSync(
+            'node',
+            [
+              'skills/baimo-workshop/scripts/measure_bounds.js',
+              'docs/assets/mushlight_ortho_front.jpg',
+              'docs/assets/mushlight_ortho_top.jpg',
+            ],
+            { encoding: 'utf8' }
+          );
+          const mushRes = JSON.parse(mushOut);
+          if (mushRes.length !== 2 || !mushRes[0].found || !mushRes[1].found) {
+            throw new Error('MushLight bounds measurement failed: ' + mushOut);
+          }
+
           const out = execFileSync(
             'node',
             [
@@ -89,7 +119,7 @@ jobs:
           );
           const res = JSON.parse(out);
           if (res.length !== 2 || !res[0].found || !res[1].found) {
-            throw new Error('Bounds measurement failed: ' + out);
+            throw new Error('Laocoon bounds measurement failed: ' + out);
           }
           const front = res[0].bounds;
           const top = res[1].bounds;
@@ -99,7 +129,7 @@ jobs:
           if (top.left < 4 || top.left > 10 || top.right < 84 || top.right > 90) {
             throw new Error('Top bounds out of expected range: ' + JSON.stringify(top));
           }
-          console.log('PIXEL_BOUNDS_OK', JSON.stringify({ front, top }));
+          console.log('PIXEL_BOUNDS_OK', JSON.stringify({ mushFront: mushRes[0].bounds, laocoonFront: front, laocoonTop: top }));
           EOF
 
       - name: End-to-End Spec & Modeling Kit ZIP Build
@@ -110,19 +140,25 @@ jobs:
           const path = require('node:path');
           const { execFileSync } = require('node:child_process');
 
-          const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'baimo-ci-'));
-          execFileSync('node', ['skills/baimo-workshop/scripts/build_specs.js', '--spec', 'examples/laocoon-v1.json', '--out-dir', tmp], { stdio: 'inherit' });
-          const zipOut = path.join(tmp, 'Laocoon-V1_Modeling_Kit.zip');
-          execFileSync('node', ['skills/baimo-workshop/scripts/export_kit_zip.js', '--spec', 'examples/laocoon-v1.json', '--out', zipOut], { stdio: 'inherit' });
+          const cases = [
+            { spec: 'examples/mushlight-t1.json', prefix: 'MushLight-T1' },
+            { spec: 'examples/laocoon-v1.json', prefix: 'Laocoon-V1' },
+          ];
+          for (const c of cases) {
+            const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'baimo-ci-'));
+            execFileSync('node', ['skills/baimo-workshop/scripts/build_specs.js', '--spec', c.spec, '--out-dir', tmp], { stdio: 'inherit' });
+            const zipOut = path.join(tmp, c.prefix + '_Modeling_Kit.zip');
+            execFileSync('node', ['skills/baimo-workshop/scripts/export_kit_zip.js', '--spec', c.spec, '--out', zipOut], { stdio: 'inherit' });
 
-          for (const f of ['Laocoon-V1_Modeling_Spec.md', 'Laocoon-V1_Modeling_Specs_mm.json', 'Laocoon-V1_Modeling_Kit.zip']) {
-            const p = path.join(tmp, f);
-            if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
-              throw new Error('Missing or empty build artifact: ' + p);
+            for (const f of [c.prefix + '_Modeling_Spec.md', c.prefix + '_Modeling_Specs_mm.json', c.prefix + '_Modeling_Kit.zip']) {
+              const p = path.join(tmp, f);
+              if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
+                throw new Error('Missing or empty build artifact: ' + p);
+              }
             }
+            fs.rmSync(tmp, { recursive: true, force: true });
           }
-          fs.rmSync(tmp, { recursive: true, force: true });
-          console.log('E2E_BUILD_OK');
+          console.log('E2E_BUILD_OK cases=' + cases.length);
           EOF
 
       - name: Verify Demo Page Typography (>= 16px)

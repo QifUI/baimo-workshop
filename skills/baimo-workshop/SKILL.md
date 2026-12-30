@@ -10,7 +10,7 @@ description: >-
   "正交白模"), or export a 3D modeling reference kit.
 ---
 
-# WalkOne 白模工坊 · 通用安全版 (`baimo-workshop`)
+# 白模工坊 · 通用安全版 (`baimo-workshop`)
 
 将任意产品实拍图、手绘草图或文字方案转化为**工业设计标准 5 视图哑光白模**、**毫米级工程规格书（Markdown + JSON）** 与 **3D 建模规范包 ZIP**，并在需要时现场生成**交互式离线白模预览页**。
 
