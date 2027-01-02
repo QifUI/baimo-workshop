@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🌐 在线交互工作台 / Live Interactive Workbench
+    url: https://qifui.github.io/baimo-workshop/
+    about: 无需安装，在线体验 5 视图白模切换、像素包围盒与 1:1 毫米测距。
+  - name: 🎬 下游渲染工作流 / KeyShot Batch Render Workflow
+    url: https://github.com/QifUI/keyshot-2026-render-workflow
+    about: 将 Rhino / Blender 建好的模型导入 KeyShot 2026 进行无头批量渲染。
